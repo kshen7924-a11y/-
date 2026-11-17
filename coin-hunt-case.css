@@ -9,7 +9,7 @@
   --ch-gutter: clamp(19px, 5vw, 78px);
   background: var(--ch-paper);
   color: var(--ch-ink);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.68;
 }
 
@@ -47,8 +47,7 @@
   padding-bottom: clamp(30px, 5vw, 70px);
 }
 
-.coin-hunt-case .ch-back { display: inline-flex; align-items: center; min-height: 38px; }
-.coin-hunt-case :is(.ch-back, .ch-jump a):hover { text-decoration: underline; text-underline-offset: 5px; }
+.coin-hunt-case .ch-jump a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .coin-hunt-case .ch-hero h1 {
   margin-top: 8px;
   font: 900 clamp(57px, 8.1vw, 126px)/.82 var(--display, "Arial Narrow", sans-serif);
@@ -76,6 +75,12 @@
 }
 
 .coin-hunt-case .ch-role span { color: var(--ch-gold); font-size: 11px; }
+.coin-hunt-case .ch-opening-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .73fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 25px);
+}
 .coin-hunt-case .ch-hero-art {
   position: relative;
   border: 1px solid #e0c58272;
@@ -86,8 +91,10 @@
   box-shadow: 9px 9px 0 #0b100b8a;
 }
 
-.coin-hunt-case .ch-hero-art img { width: 100%; max-height: 65svh; object-fit: contain; }
-.coin-hunt-case .ch-hero-art figcaption { padding: 7px 2px 0; color: var(--ch-muted); font-size: 11px; }
+.coin-hunt-case .ch-hero-art .ch-art { --ch-art-bg: #141c14; }
+.coin-hunt-case .ch-hero-art--coin .ch-art { --ch-art-ratio: 1; }
+.coin-hunt-case .ch-hero-art--campaign .ch-art { --ch-art-ratio: 9 / 16; }
+.coin-hunt-case .ch-hero-art figcaption { padding: 7px 2px 0; color: var(--ch-muted); }
 .coin-hunt-case .ch-jump {
   display: flex;
   flex-wrap: wrap;
@@ -381,7 +388,6 @@
   .coin-hunt-case .ch-hero h1 { font-size: clamp(58px, 14.2vw, 96px); }
   .coin-hunt-case .ch-project-title { margin-top: 17px; }
   .coin-hunt-case .ch-role { margin-top: 15px; }
-  .coin-hunt-case .ch-hero-art img { max-height: min(62svh, 470px); }
   .coin-hunt-case .ch-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5px; }
   .coin-hunt-case .ch-jump a { min-height: 44px; font-size: 12px; }
   .coin-hunt-case .ch-stat { padding: 13px 10px; }

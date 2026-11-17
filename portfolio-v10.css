@@ -23,15 +23,15 @@ main[data-motion="off"] .stack-pin,.reduce-motion .stack-pin{height:auto;min-hei
   padding: 0;
 }
 .work-card:hover .card-media.poster-media > img:first-child { transform: none; }
-.stack-stage.has-cover-posters { height: min(27.5625vw, 427.5px); }
+.stack-stage.has-cover-posters { height: calc(min(27.5625vw, 427.5px) + 44px); }
 .stack-card.is-cover-poster {
   padding: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto;
   outline: 1px solid rgb(255 255 255 / 18%);
 }
 .reduce-motion .stack-stage.has-cover-posters,
 main[data-motion="off"] .stack-stage.has-cover-posters { height: auto; }
-main[data-motion="off"] .stack-card.is-cover-poster { aspect-ratio: 16 / 9; }
+main[data-motion="off"] .stack-card.is-cover-poster { aspect-ratio: auto; }
 @media (max-width: 991px), (prefers-reduced-motion: reduce) {
   .stack-stage.has-cover-posters { height: auto; }
 }

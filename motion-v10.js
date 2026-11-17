@@ -3,7 +3,7 @@
  * CSS contract: main[data-motion="off"] is the static, fully readable state.
  * No router, menu, transition, media-player or drag-and-drop behavior lives here.
  */
-export function initMotion(root = document.querySelector('main')) {
+export function initMotion(root = document.querySelector('main'), { motionDisabled } = {}) {
   if (!root?.querySelectorAll) return { destroy() {}, refresh() {} };
 
   const doc = root.ownerDocument;
@@ -25,7 +25,10 @@ export function initMotion(root = document.querySelector('main')) {
 
   function state() {
     let manuallyOff = false;
-    try { manuallyOff = win.localStorage.getItem('sk-motion') === 'off'; } catch { /* optional storage */ }
+    if (motionDisabled) manuallyOff = motionDisabled();
+    else {
+      try { manuallyOff = win.localStorage.getItem('sk-motion') === 'off'; } catch { /* optional storage */ }
+    }
     const g = win.gsap;
     const st = win.ScrollTrigger;
     return {
@@ -139,7 +142,16 @@ export function initMotion(root = document.querySelector('main')) {
         const media = all('[data-cursor-media]', card);
         const originalActive = media.map(item => item.classList.contains('active'));
         let index = Math.max(0, originalActive.findIndex(Boolean));
-        const setActive = () => media.forEach((item, i) => item.classList.toggle('active', i === index));
+        const showLoadedPreview = () => {
+          const next = media[index];
+          if (next?.complete && next.naturalWidth) media.forEach(item => item.classList.toggle('active', item === next));
+        };
+        const setActive = () => {
+          const next = media[index];
+          if (next?.dataset.previewSrc && !next.hasAttribute('src')) next.src = next.dataset.previewSrc;
+          showLoadedPreview();
+        };
+        media.forEach(item => listen(item, 'load', showLoadedPreview));
         setActive();
         disposers.push(() => media.forEach((item, i) => item.classList.toggle('active', originalActive[i])));
 
@@ -302,6 +314,58 @@ export function initMotion(root = document.querySelector('main')) {
         }
         const badge = section.querySelector('.scroll-badge');
         if (badge) timeline.to(badge, { rotation: 180, duration: steps }, 0);
+
+        const controls = doc.createElement('div');
+        controls.className = 'stack-steps';
+        controls.setAttribute('role', 'group');
+        controls.setAttribute('aria-label', '切换精选作品');
+        stage.before(controls);
+        const originalTabIndices = cards.map(card => card.getAttribute('tabindex'));
+        let currentIndex = -1;
+        const buttons = cards.map((card, index) => {
+          const option = doc.createElement('button');
+          option.type = 'button';
+          const label = card.querySelector('h3')?.textContent || card.querySelector('img')?.alt || card.getAttribute('aria-label');
+          option.setAttribute('aria-label', label?.trim() || '精选作品 ' + (index + 1));
+          option.textContent = String(index + 1);
+          controls.append(option);
+          listen(option, 'click', () => {
+            const trigger = timeline.scrollTrigger;
+            trigger.scroll(trigger.start + (trigger.end - trigger.start) * index / steps);
+            timeline.progress(index / steps);
+            cards[index].focus({ preventScroll: true });
+          });
+          return option;
+        });
+        const syncCards = () => {
+          const index = Math.min(steps, Math.floor(timeline.time() + 0.5));
+          if (index === currentIndex) return;
+          const previous = cards[currentIndex];
+          const moveFocus = previous === doc.activeElement;
+          currentIndex = index;
+          cards[index].inert = false;
+          if (moveFocus) cards[index].focus({ preventScroll: true });
+          cards.forEach((card, i) => {
+            card.inert = i !== index;
+            if (i === index) {
+              const original = originalTabIndices[i];
+              if (original === null) card.removeAttribute('tabindex');
+              else card.setAttribute('tabindex', original);
+            } else card.tabIndex = -1;
+            buttons[i].setAttribute('aria-pressed', String(i === index));
+          });
+        };
+        timeline.eventCallback('onUpdate', syncCards);
+        syncCards();
+        disposers.push(() => {
+          timeline.eventCallback('onUpdate', null);
+          cards.forEach((card, index) => {
+            card.inert = false;
+            if (originalTabIndices[index] === null) card.removeAttribute('tabindex');
+            else card.setAttribute('tabindex', originalTabIndices[index]);
+          });
+          controls.remove();
+        });
 
         if (fine) {
           g.set(stage, { transformPerspective: 1100, transformStyle: 'preserve-3d' });

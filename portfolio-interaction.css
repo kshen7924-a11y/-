@@ -1,0 +1,86 @@
+.interaction-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stack-steps {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  z-index: 5;
+}
+
+.stack-steps button {
+  min-width: 36px;
+  min-height: 36px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 700 13px var(--display);
+}
+
+.stack-steps button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.stack-steps button:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.stack-card[inert] {
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .viewer-bottom button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  [data-filter],
+  [data-poster-filter] {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 479px) {
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .menu-toggle > span {
+    left: 12px;
+    top: 18px;
+  }
+
+  .menu-toggle > span + span {
+    top: 25px;
+  }
+
+  .mobile-menu {
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 90px 35px 30px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-menu .menu-contact {
+    position: static;
+    min-height: 44px;
+    margin-top: auto;
+  }
+
+  .mobile-menu > div > a {
+    min-height: 44px;
+  }
+}

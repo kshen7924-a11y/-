@@ -65,7 +65,7 @@ const baseProjects = [
     cover: gemringCase.hero.src,
     alternate: '/assets/gem-guideline-03.webp',
     color: '#ded5c8',
-    description: '我为 GEMRING 智能戒指设计品牌标志与包装，并将视觉延展到亚马逊商品图、A+ 详情、广告和品牌独立站。',
+    description: '智能戒指的视觉设计，从品牌识别延伸至包装、电商与独立站。',
     tags: ['品牌识别', '包装设计', '电商视觉', '独立站'],
     images: [
       {src: '/assets/gem-logo-01.webp', alt: 'GEMRING · 完整标志组合'},

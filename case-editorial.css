@@ -1,0 +1,46 @@
+.editorial-zoom { position: relative; }
+
+.editorial-zoom-mark {
+  position: absolute;
+  inset-block-start: .65rem;
+  inset-inline-end: .65rem;
+  padding: .25rem .5rem;
+  border: 1px solid #fff;
+  border-radius: .25rem;
+  background: #181815;
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.editorial-zoom:focus-visible {
+  outline: 3px solid #4e77ff;
+  outline-offset: 3px;
+}
+
+:is(.gemring-figure, .fju-figure, .quwan-figure, .ch-figure, .detail-gallery figure) figcaption {
+  font-size: .875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+:is(.gemring-figure, .quwan-figure) figcaption small {
+  font-size: .8125rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.case-editorial :is(.case-opening, .case-story) .body-copy { font-size: clamp(1rem, 1.1vw, 1.0625rem); }
+.case-editorial .case-slide > span { max-width: 100%; font-size: .8125rem; }
+.case-editorial .case-slide.active > span { opacity: 1; }
+.case-editorial-role { margin: 1rem 0 0; font-size: 1rem; }
+.case-editorial-role dt { font-size: .875rem; font-weight: 750; }
+.case-editorial-role dd { margin: .2em 0 0; }
+.case-editorial-heading { margin: 0 0 1em; font-size: clamp(1.65rem, 3vw, 3.2rem); font-weight: 850; line-height: 1.16; }
+.case-editorial-note { margin-top: 1.5rem; font-size: .875rem; color: #504b43; line-height: 1.6; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .case-editorial .case-visual { height: clamp(202px, 70vw, 450px); }
+}

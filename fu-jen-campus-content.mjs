@@ -16,14 +16,15 @@ export const fuJenCampus = {
   color: '#181815',
   cover: hero.src,
   previewCover: '/assets/fu-jen-campus/cover-portrait.webp',
-  description: '在輔大市集推广 JAGAT，让路过的同学有机会认识这款地图社交 App。活动以「你的校友都在這」为主题，把现场的摊位、海报和限定徽章与站内活动页面连在一起。',
+  description: '在辅大市集推广地图社交 App JAGAT，用摊位和限定徽章把校园触点接到站内。',
   hero,
   badge: asset('badge-card', '原稿中的笨鸟徽章与黄色等高线背卡组合示意', 525, 525),
   sections: [
     {
       id: 'identity',
+      nav: '视觉定调',
       title: '把校园画成一张情报地图',
-      text: '等高线把画面拉回 JAGAT 的地图语境，放大镜、信箱和定位图标像可以贴在地图上的标记。标题字形搭配亮粉、荧光绿和橙色，把「情报局」的语气延伸到不同活动物料。',
+      text: '用地图等高线做底，搭配放大镜、信箱与定位标记。亮粉和荧光绿贯穿「情报局」的活动物料。',
       images: [
         asset('visual-elements', '原稿 · 放大镜、信箱、定位图标与其他活动图形'),
         asset('title-studies', '原稿 · JAGAT 情報局活动标题的字形和组合探索')
@@ -31,8 +32,9 @@ export const fuJenCampus = {
     },
     {
       id: 'touchpoints',
+      nav: '校园与站内',
       title: '从摊位走到 App 里',
-      text: '摊位和主题海报先让路过的同学认出活动，产品介绍与流程图说明 JAGAT 能做什么、怎么参与。进入 App 后，活动 H5、弹窗和群聊 Banner 继续沿用同一套视觉。',
+      text: '摊位吸引同学停留，流程图解释如何参与，站内 H5 接续活动体验。',
       images: [
         asset('booth', '原稿 · 輔大市集活动帐篷与摊位贴图设计'),
         asset('campaign-posters', '原稿 · 迷霧重重、超讚der、天菜店家三张活动主题海报'),
@@ -44,16 +46,18 @@ export const fuJenCampus = {
     },
     {
       id: 'badge',
+      nav: '限定徽章',
       title: '一枚只属于辅仁的徽章',
-      text: '我设计了辅仁专属的笨鸟徽章。角色戴着蓝色眼罩，身体借用了 JAGAT 饮料杯的轮廓。原稿同时展示了正背面、背面的坐标和双固定件，以及印有等高线和星星的黄色背卡。',
+      text: '以 JAGAT 饮料杯轮廓设计笨鸟徽章，搭配黄色等高线背卡。原稿保留坐标刻字与双固定件。',
       images: [
         asset('badge-spec', '原稿 · 辅仁限定实体徽章的正背面、背卡与组合示意')
       ]
     },
     {
       id: 'poster',
+      nav: '宣传海报',
       title: '校友集合！',
-      text: '为作品集补做的市集宣传海报。保留原活动的亮粉和荧光绿，用一句短标题和限定徽章吸引视线，把「来輔大市集认识 JAGAT」放在最直接的位置。',
+      text: '延续原活动配色，用限定徽章和「校友集合」邀请同学到市集认识 JAGAT。',
       images: [
         asset('market-poster', '作品集补作 · 校友集合！輔大市集宣传海报', 1050, 1350)
       ]

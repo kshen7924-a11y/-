@@ -5,17 +5,17 @@ export const projectAdditions = [
   {
     "id": "lord",
     "subtitle": "游艇品牌识别与租赁推广提案",
-    "description": "LORD 是一艘面向海外休闲租赁客群的游艇。案例从船体标识、船上用品与导视的既有设计出发，继续展示面向租客的海报、社交轮播、租赁简册和询价首屏提案。",
+    "description": "面向海外休闲租客的游艇品牌。从船体与船上物料延展到英文租赁推广。",
     "tags": [
       "标志设计",
       "船上物料",
       "英文推广"
     ],
-    "note": "标志、VI 和船上物料为既有设计，原标志的方案一与方案二分开展示。海报、社交物料、租赁简册、欢迎卡和询价首屏为宣传延展提案。欢迎卡样机的柚木甲板背景为生成图。",
+    "note": "标志、VI 与船上物料为既有设计。租赁宣传为延展提案，欢迎卡样机使用生成的甲板背景。",
     "additionalSections": [
       {
         "title": "既有应用 · 从船体到船上用品",
-        "text": "船体标志需要在远处辨认，沙滩巾、餐盘、抱枕和船舱门牌则各有不同的尺度与制作条件。这里展示同一套识别在真实船体和船上物料设计稿中的应用。",
+        "text": "从需要远距辨识的船体标志，到沙滩巾、餐盘和门牌上的小尺寸应用。",
         "images": [
           {
             "src": "/assets/lord-additions/01-01.webp",
@@ -51,7 +51,7 @@ export const projectAdditions = [
       },
       {
         "title": "宣传提案 · 海报与社交媒体",
-        "text": "Good company. Open water. 把游艇租赁写成一次和亲友相聚的海上体验。海报先用完整船身建立印象，社交轮播再按出海、相聚与询价展开。",
+        "text": "海报以完整船身建立印象，社交轮播按出海、相聚与询价展开。",
         "images": [
           {
             "src": "/assets/lord-additions/02-01.webp",
@@ -87,7 +87,7 @@ export const projectAdditions = [
       },
       {
         "title": "宣传提案 · 租赁简册与询价",
-        "text": "简册用整船图和船上细节介绍体验，提示有兴趣的客人提供日期、人数与出游目的。询价首屏沿用同一套标题和视觉语言。",
+        "text": "简册从整船切到船上细节，询价页收集日期、人数与出游目的。",
         "images": [
           {
             "src": "/assets/lord-additions/03-01.webp",
@@ -117,7 +117,7 @@ export const projectAdditions = [
       },
       {
         "title": "宣传提案 · 登船欢迎卡",
-        "text": "欢迎卡沿用原始标志，延续客人从看到宣传、了解游艇到登船时的品牌印象。",
+        "text": "登船欢迎卡沿用船体的原始标志。",
         "images": [
           {
             "src": "/assets/lord-additions/04-01.webp",
@@ -138,19 +138,20 @@ export const projectAdditions = [
   {
     "id": "jagat",
     "subtitle": "好友地图的品牌识别与 JAGA 角色应用",
-    "description": "JAGAT 是一款以实时位置分享为基础的好友地图社交应用。申凯负责标志设计与视觉识别，覆盖应用图标、品牌传播和联名组合。JAGA 角色规范与既有传播素材作为品牌应用展示。",
+    "description": "JAGAT 是好友地图社交应用。案例展示品牌识别、JAGA 角色规范与传播应用。",
+    "role": "标志设计与视觉识别",
     "tags": [
       "品牌识别",
       "应用图标",
       "联名组合",
       "角色应用"
     ],
-    "note": "标志、配色、字体及应用图标依据原有规范。申凯的个人职责为标志设计与视觉识别，角色及既有传播素材作为项目应用背景。See you on the map. 系列为品牌传播延展提案。",
+    "note": "角色与品牌图件来自既有规范。See you on the map. 系列为传播延展提案。",
     "pendingDetails": "个人职责：标志与视觉识别。项目时间与成果待补充。",
     "additionalSections": [
       {
         "title": "既有规范 · 标志、色彩与字体",
-        "text": "斜置杯形图标与像素字标组成品牌识别。规范为不同版面提供横版、竖版和中英组合，并规定色彩、中英文字体和展示用像素字体。",
+        "text": "斜置杯形图标与像素字标组成品牌识别，规范提供横竖版和中英组合。",
         "images": [
           {
             "src": "/assets/jagat-additions/01-01.webp",
@@ -198,7 +199,7 @@ export const projectAdditions = [
       },
       {
         "title": "既有规范 · 应用图标与联名",
-        "text": "杯形图标在深色背景上保持清晰识别，规范分别提供 iOS 与 Android 的应用示例。联名组合用乘号连接双方标志，并为横向和纵向版面保留空间。",
+        "text": "深底凸显杯形应用图标。横竖版联名规范均用乘号分隔双方标志。",
         "images": [
           {
             "src": "/assets/jagat-additions/02-01.webp",
@@ -228,7 +229,7 @@ export const projectAdditions = [
       },
       {
         "title": "既有应用 · 商店与日常传播",
-        "text": "三张应用商店原稿依次呈现好友动态、见面和表情互动。社媒盲盒卡片用同一框架展示不同产品内容，站内通知、邮筒主题宣传和立体表情展示其他应用场景。",
+        "text": "商店原稿按好友动态、见面和表情互动展开。盲盒卡片用统一框架组织不同内容。",
         "images": [
           {
             "src": "/assets/jagat-additions/03-01.webp",
@@ -294,7 +295,7 @@ export const projectAdditions = [
       },
       {
         "title": "传播提案 · See you on the map.",
-        "text": "把看好友位置、留住地点回忆和约见写成朋友之间会说的话。主视觉从地图的点、线和交会关系出发，社交轮播依次呈现共享地图、熟悉的人与地点、相约见面。",
+        "text": "将地图的点线用于主视觉，轮播依次呈现地图分享、地点回忆与好友见面。",
         "images": [
           {
             "src": "/assets/jagat-additions/04-01.webp",
@@ -330,7 +331,7 @@ export const projectAdditions = [
       },
       {
         "title": "传播提案 · 城市大屏、邀请与商店概念",
-        "text": "城市大屏把信息压缩成远距离可读的标题和标志，邀请卡适合转发。浅色商店宣传概念则用相连的玻璃气泡呈现好友互动。",
+        "text": "大屏保留远距离可读的标题与标志。商店宣传概念用玻璃气泡呈现好友互动。",
         "images": [
           {
             "src": "/assets/jagat-additions/05-01.webp",

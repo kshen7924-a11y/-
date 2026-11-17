@@ -1,0 +1,341 @@
+.practice-experiment {
+  color: var(--exp-ink);
+  background: var(--exp-bg);
+  min-height: 100svh;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(102px, 10vw, 148px) var(--gutter) clamp(46px, 6vw, 92px);
+}
+
+.exp-inner {
+  width: min(100%, 1500px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(230px, .8fr) minmax(0, 1.55fr);
+  grid-template-rows: 1fr 1fr;
+  column-gap: clamp(28px, 5.4vw, 96px);
+  row-gap: clamp(20px, 3vw, 44px);
+}
+
+.exp-heading {
+  align-self: end;
+}
+
+.exp-heading h1 {
+  font-size: clamp(2.7rem, 5.4vw, 6.2rem);
+  line-height: 1.03;
+  letter-spacing: -.065em;
+  margin: 0 0 .24em;
+}
+
+.exp-heading p {
+  max-width: 25em;
+  margin: 0;
+  font-size: clamp(1rem, 1.28vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.exp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  width: fit-content;
+  margin-bottom: clamp(.75rem, 2vw, 1.55rem);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.practice-experiment :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.exp-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--exp-art);
+  container-type: inline-size;
+}
+
+.exp-inner .exp-visual {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: clamp(380px, 43vw, 665px);
+  border-radius: 18px;
+}
+
+.exp-control {
+  align-self: start;
+  width: min(100%, 380px);
+  padding-block: 1rem .3rem;
+  border-top: 1px solid currentColor;
+}
+
+.exp-control > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.exp-control output {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.12rem;
+}
+
+.exp-control input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  color: inherit;
+  accent-color: currentColor;
+  cursor: pointer;
+}
+
+.exp-control noscript p {
+  margin: 0;
+}
+
+.exp-motion-toggle {
+  min-height: 44px;
+  padding-inline: .75rem;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: .85rem;
+}
+.exp-motion-toggle:disabled { opacity: .82; }
+[data-page="/practice/color-orbit/"] .footer-bottom .motion-toggle { display: none; }
+
+.exp-preview,
+.exp-preview .exp-visual {
+  width: 100%;
+  height: 100%;
+}
+
+.exp-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #101013;
+}
+
+.halo-experiment {
+  color: #f3f0ed;
+  background: #101013;
+  padding: clamp(90px, 8vw, 120px) var(--gutter) clamp(24px, 5vw, 64px);
+}
+
+.halo-experiment-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.halo-experiment-heading > div { margin-inline-end: auto; }
+.halo-experiment-heading h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.65rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.halo-experiment-heading p { margin: .28em 0 0; color: #b7b3bd; }
+.halo-experiment-heading a {
+  color: inherit;
+  margin: 0;
+  white-space: nowrap;
+}
+.halo-experiment-heading .halo-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .85rem;
+  border: 1px solid #716e79;
+  border-radius: 8px;
+}
+.halo-experiment-frame {
+  display: block;
+  width: 100%;
+  height: clamp(520px, 76svh, 850px);
+  border: 1px solid #403d48;
+  border-radius: 16px;
+  background: #151517;
+}
+
+.exp-color-orbit {
+  --orbit-hue: 252deg;
+  --exp-ink: #eef1ff;
+  --exp-bg: #0e1122;
+  --exp-art: #0b0e1e;
+  --orbit-light: hsl(var(--orbit-hue) 100% 72%);
+  --orbit-accent: hsl(calc(var(--orbit-hue) + 68deg) 100% 74%);
+}
+
+.exp-color-orbit .exp-visual {
+  background-image:
+    radial-gradient(circle at 50% 50%, hsl(var(--orbit-hue) 67% 31% / .65), transparent 53%),
+    radial-gradient(circle, #e9e3ff55 .6px, transparent 1px);
+  background-size: auto, 18px 18px;
+}
+
+.exp-orbit-system {
+  position: relative;
+  width: 74%;
+  max-width: 580px;
+  aspect-ratio: 1;
+  transform: translate(calc(var(--pointer-x, 0) * 12px), calc(var(--pointer-y, 0) * 12px));
+}
+.exp-preview .exp-orbit-system { width: 68%; }
+
+.exp-orbit-core {
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff6ff 0%, var(--orbit-light) 17%, hsl(var(--orbit-hue) 79% 42%) 36%, #090916 68%);
+  box-shadow: 0 0 6cqw hsl(var(--orbit-hue) 86% 66% / .74), inset -1.75cqw -2cqw 3.5cqw #090116cf;
+}
+
+.exp-orbit-track {
+  --track-angle: -32deg;
+  --track-scale: .7;
+  --track-inset: 5%;
+  position: absolute;
+  inset: var(--track-inset);
+  border: 1px solid var(--orbit-light);
+  border-radius: 50%;
+  box-shadow: inset 0 0 2cqw hsl(var(--orbit-hue) 87% 70% / .24), 0 0 1.8cqw hsl(var(--orbit-hue) 87% 70% / .4);
+  transform: rotate(var(--track-angle)) scaleY(var(--track-scale));
+}
+
+.exp-orbit-track:nth-child(3) {
+  --track-angle: 44deg;
+  --track-scale: .63;
+  --track-inset: 12%;
+  border-color: var(--orbit-accent);
+}
+
+.exp-orbit-track:nth-child(4) {
+  --track-angle: 89deg;
+  --track-scale: .38;
+  --track-inset: 0%;
+}
+
+.exp-orbit-revolution {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--node-position, 0deg));
+}
+
+.exp-orbit-revolution i {
+  position: absolute;
+  inset: 50% auto auto 100%;
+  width: clamp(5px, 2.2cqw, 15px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 1.4cqw 1px var(--orbit-light);
+  transform: translate(-50%, -50%) scaleY(calc(1 / var(--track-scale)));
+}
+
+.exp-orbit-track:nth-child(3) .exp-orbit-revolution { --node-position: 132deg; }
+.exp-orbit-track:nth-child(4) .exp-orbit-revolution { --node-position: 217deg; }
+
+@keyframes exp-orbit-spin {
+  from { transform: rotate(var(--node-position, 0deg)); }
+  to { transform: rotate(calc(var(--node-position, 0deg) + 360deg)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .practice-experiment .exp-orbit-revolution {
+    animation: exp-orbit-spin 20s linear infinite;
+  }
+
+  .practice-experiment .exp-orbit-track:nth-child(3) .exp-orbit-revolution {
+    animation-duration: 27s;
+    animation-direction: reverse;
+  }
+
+  .practice-experiment .exp-orbit-track:nth-child(4) .exp-orbit-revolution {
+    animation-duration: 35s;
+  }
+
+  .reduce-motion .practice-experiment .exp-orbit-revolution,
+  [data-motion="off"] .practice-experiment .exp-orbit-revolution {
+    animation-play-state: paused;
+  }
+}
+
+.exp-prism-grid {
+  --prism-angle: 18deg;
+  --exp-ink: #192111;
+  --exp-bg: #e8ef98;
+  --exp-art: #d2f54e;
+}
+
+.exp-prism-grid .exp-visual {
+  background-image:
+    linear-gradient(#66852829 1px, transparent 1px),
+    linear-gradient(90deg, #66852829 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+
+.exp-prism-field {
+  position: absolute;
+  inset: 10%;
+  border: 1px solid #253d16;
+  background: #c8ec32;
+  overflow: hidden;
+  transform: translate(calc(var(--pointer-x, 0) * 8px), calc(var(--pointer-y, 0) * 8px)) rotate(-8deg);
+}
+
+.exp-prism-field i {
+  position: absolute;
+  inset: 0;
+}
+
+.exp-prism-field i:nth-child(1) {
+  background: repeating-linear-gradient(32deg, #202c13 0 .18cqw, transparent .18cqw 1.14cqw);
+}
+
+.exp-prism-field i:nth-child(2) {
+  background: repeating-linear-gradient(calc(32deg + var(--prism-angle)), #090e02 0 .19cqw, transparent .19cqw 1.14cqw);
+  mask-image: radial-gradient(ellipse 65% 63% at 57% 52%, #000 41%, transparent 97%);
+}
+
+.exp-prism-field i:nth-child(3) {
+  background: linear-gradient(150deg, #ffeeae87, #002e0012 44%, #17380c73);
+}
+
+@media (max-width: 780px) {
+  .halo-experiment-frame { height: max(610px, 76svh); }
+
+  .exp-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 1.35rem;
+  }
+
+  .exp-heading h1 {
+    font-size: clamp(2.65rem, 9.6vw, 4.6rem);
+  }
+
+  .exp-inner .exp-visual {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: auto;
+    aspect-ratio: 11 / 9;
+  }
+}
