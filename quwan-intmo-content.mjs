@@ -34,7 +34,7 @@ export const quwanIntmo = {
       id: 'leasing',
       title: '一套招商主视觉，三种屏幕版式',
       nav: '招商传播',
-      text: '用大字和放射图形强化远距离识读。商户信息在宽屏放左、近竖屏移到底部。',
+      text: '大号招商标题和放射图形是三种画幅共同的阅读起点。超宽屏和横屏把商户信息放在左侧，近竖屏改到底部，给主标题留出足够的宽度。',
       mockup: mockup('mockup-leasing', '招商大屏在商业中庭的展示效果'),
       images: [
         selected('leasing-wide', '超宽屏 · 1884 × 801，信息栏左置', 1884, 801),
@@ -57,7 +57,7 @@ export const quwanIntmo = {
       id: 'wayfinding',
       title: '从认出商场，到找对方向',
       nav: '导视与落地',
-      text: '先在平面图确定标识点位，再统一箭头与设施图标。幕墙字和车库分区各有应用规范。',
+      text: '平面图先确定人在什么位置需要指引。箭头、楼层号和设施图标规定牌面怎么读，空间效果图则展示立式楼层牌与悬挂方向牌如何配合。幕墙与车库沿用同一套识别规则。',
       mockup: mockup('mockup-wayfinding', '室内立式楼层牌与悬挂式方向牌的组合效果'),
       images: [
         selected('wayfinding-schedule', '导视设计管理流程 · 设计与制作阶段', 1034, 1462),

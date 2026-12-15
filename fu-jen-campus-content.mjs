@@ -33,8 +33,8 @@ export const fuJenCampus = {
     {
       id: 'touchpoints',
       nav: '校园与站内',
-      title: '从摊位走到 App 里',
-      text: '摊位吸引同学停留，流程图解释如何参与，站内 H5 接续活动体验。',
+      title: '从校园摊位走到 App 里',
+      text: '摊位负责吸引注意，流程图解释参与方式，站内 H5 接续体验。实体徽章把同一套校园识别带回日常。',
       images: [
         asset('booth', '原稿 · 輔大市集活动帐篷与摊位贴图设计'),
         asset('campaign-posters', '原稿 · 迷霧重重、超讚der、天菜店家三张活动主题海报'),

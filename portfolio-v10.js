@@ -1,4 +1,4 @@
-import { initMotion } from './motion-v10.js?v=10.3';
+import { initMotion } from './motion-v10.js?v=10.7';
 
 const main = document.querySelector('#main');
 const viewer = document.querySelector('#art-viewer');
@@ -148,7 +148,8 @@ function applyFilter(filter, poster = 'all', updateURL = false) {
   let pending = 0;
   grid.querySelectorAll('[data-work-card]').forEach(card => {
     const matches = filter === 'all' ? card.dataset.showAll === 'true' : card.dataset.category === filter;
-    const submatches = filter !== 'poster' || poster === 'all' || card.dataset.posterCategory === poster;
+    const submatches = filter !== 'poster' || poster === 'all'
+      || (poster === 'selected' ? card.hasAttribute('data-poster-selected') : card.dataset.posterCategory === poster);
     card.hidden = !(matches && submatches);
     if (!card.hidden) {
       count += 1;
@@ -163,7 +164,7 @@ function applyFilter(filter, poster = 'all', updateURL = false) {
     const url = new URL(location.href);
     if (filter === grid.dataset.initialFilter) url.searchParams.delete('filter');
     else url.searchParams.set('filter', filter);
-    if (filter === 'poster' && poster !== 'all') url.searchParams.set('category', poster);
+    if (filter === 'poster' && poster !== (grid.dataset.initialPoster || 'all')) url.searchParams.set('category', poster);
     else url.searchParams.delete('category');
     history.replaceState(history.state, '', url);
     displayedRoute = routeKey(url);
@@ -228,15 +229,30 @@ function cleanupPage() {
 function initPage() {
   displayedRoute = routeKey(new URL(location.href));
   syncMotionToggle();
+  const wall = main.querySelector('.poster-wall');
+  if (wall && typeof ResizeObserver !== 'undefined') {
+    wall.classList.add('measured');
+    const tiles = [...wall.children];
+    const rowHeight = parseFloat(getComputedStyle(wall).gridAutoRows);
+    const sizeTiles = items => {
+      const spans = items.map(tile => Math.ceil(tile.getBoundingClientRect().height / rowHeight));
+      items.forEach((tile, i) => { tile.style.gridRowEnd = 'span ' + spans[i]; });
+    };
+    sizeTiles(tiles);
+    const observer = new ResizeObserver(entries => sizeTiles(entries.map(entry => entry.target)));
+    tiles.forEach(tile => observer.observe(tile));
+    routeCleanup.push(() => observer.disconnect());
+  }
   const grid = main.querySelector('[data-work-grid]');
   if (grid) {
     const query = new URL(location.href).searchParams;
     const allowed = ['all', 'brand', 'poster', 'campaign', 'ip', 'experience'];
     let filter = query.get('filter') || grid.dataset.initialFilter;
     if (!allowed.includes(filter)) filter = grid.dataset.initialFilter;
-    let category = query.get('category') || 'all';
+    const defaultCategory = grid.dataset.initialPoster || 'all';
+    let category = query.get('category') || defaultCategory;
     if (category === 'three-d') category = '3d';
-    if (!['all', 'illustration', '3d', 'creative', 'operations'].includes(category)) category = 'all';
+    if (!['all', 'selected', 'illustration', '3d', 'creative', 'operations'].includes(category)) category = defaultCategory;
     applyFilter(filter, category);
   }
   motion = initMotion(main, { motionDisabled: () => userMotionOff });
@@ -485,7 +501,12 @@ document.addEventListener('click', async event => {
   if (target.matches('[data-menu-toggle]')) { setMenu(target.getAttribute('aria-expanded') !== 'true', target.getAttribute('aria-expanded') === 'true'); return; }
   if (target.matches('[data-filter]')) { applyFilter(target.dataset.filter, 'all', true); return; }
   if (target.matches('[data-poster-filter]')) { applyFilter('poster', target.dataset.posterFilter, true); return; }
-  if (target.matches('[data-zoom]')) { openGallery(target); return; }
+  if (target.matches('[data-zoom]')) {
+    if (target.matches('a') && (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
+    openGallery(target);
+    return;
+  }
   if (target.matches('[data-viewer-close]')) { closeViewer(); return; }
   if (target.matches('[data-viewer-prev]')) { showGalleryImage(galleryIndex - 1); return; }
   if (target.matches('[data-viewer-next]')) { showGalleryImage(galleryIndex + 1); return; }
@@ -513,7 +534,7 @@ document.addEventListener('click', async event => {
     window.scrollTo({ top: 0, behavior: isReduced() ? 'instant' : 'smooth' });
     return;
   }
-  if (!target.matches('a') || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || target.target === '_blank' || target.hasAttribute('download')) return;
+  if (!target.matches('a') || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || target.target === '_blank' || target.hasAttribute('download') || target.hasAttribute('data-native-navigation')) return;
   const href = target.getAttribute('href');
   if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) return;
   const url = legacyDestination(new URL(target.href, location.href));

@@ -3,19 +3,20 @@
   padding-block: clamp(116px, 11vw, 158px) clamp(60px, 8vw, 116px);
 }
 
+
 .explore-lab-header,
 .explore-experiments {
   max-width: 1360px;
   margin-inline: auto;
 }
 
-.explore-lab-header h1 {
+.explore-lab-header h2 {
   margin: 0 0 clamp(30px, 5vw, 66px);
   font: 900 clamp(2.6rem, 8.65vw, 8.5rem)/1.06 "Roboto Condensed", "PingFang SC", "Microsoft YaHei", sans-serif;
   letter-spacing: -.065em;
 }
 
-.explore-lab-header h1 span {
+.explore-lab-header h2 span {
   display: inline-block;
   padding-inline-start: .08em;
   color: var(--blue);
@@ -26,14 +27,14 @@
 
 .explore-experiments {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 2.3vw, 32px);
   list-style: none;
   padding: 0;
   margin-block: 0;
 }
 
-.explore-experiments > li { display: grid; }
+.explore-experiments > li { display: grid; min-width: 0; }
 
 .explore-experiment {
   display: grid;
@@ -55,30 +56,37 @@
   border-radius: 11px;
 }
 
+#experiment-moonbloom-valley .exp-preview-image { object-fit: cover; }
+
 .explore-experiment-copy {
-  position: relative;
-  padding: clamp(15px, 2vw, 26px) clamp(53px, 5vw, 70px) 20px clamp(10px, 1.3vw, 18px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  column-gap: 12px;
+  padding: clamp(15px, 2.3vw, 30px);
 }
 
 .explore-experiment-copy h2 {
   margin: 0;
   font-family: "Roboto Condensed", "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: clamp(1.5rem, 2.55vw, 2.55rem);
+  grid-column: 1;
+  font-size: clamp(1.5rem, 3.1vw, 3.2rem);
   font-weight: 850;
   line-height: 1.15;
   letter-spacing: -.045em;
 }
 
 .explore-experiment-copy p {
+  grid-column: 1;
   color: #454448;
   line-height: 1.55;
   margin: .6em 0 0;
 }
 
 .explore-experiment-arrow {
-  position: absolute;
-  right: clamp(8px, 1.2vw, 18px);
-  top: clamp(15px, 2vw, 26px);
+  grid-column: 2;
+  grid-row: 1 / span 2;
   display: grid;
   width: 42px;
   height: 42px;
@@ -88,6 +96,7 @@
   border-radius: 50%;
 }
 
+.explore-experiment-arrow span { display: none; }
 .explore-experiment-arrow svg { width: 20px; transform: rotate(-35deg); }
 .explore-experiment:is(:hover, :focus-visible) { border-color: var(--blue); }
 .explore-experiment:is(:hover, :focus-visible) .explore-experiment-arrow {
@@ -96,7 +105,72 @@
   border-color: var(--blue);
 }
 
+.explore-experiment:is(#experiment-color-orbit, #experiment-prism-grid) {
+  grid-template: "art copy" 1fr / minmax(100px, .65fr) minmax(0, 1.35fr);
+  align-items: stretch;
+  background: #efeeec;
+}
+
+.explore-experiment:is(#experiment-color-orbit, #experiment-prism-grid) .explore-experiment-art {
+  grid-area: art;
+  height: 100%;
+  min-height: 100px;
+}
+
+.explore-experiment:is(#experiment-color-orbit, #experiment-prism-grid) .explore-experiment-copy {
+  grid-area: copy;
+  align-self: center;
+}
+
+.explore-experiment:is(#experiment-color-orbit, #experiment-prism-grid) h2 {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+}
+
+.explore-experiment:is(#experiment-color-orbit, #experiment-prism-grid) p { font-size: .9rem; }
+
 @media (max-width: 760px) {
   .explore-experiments { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .explore-experiment-art { aspect-ratio: 4 / 3; }
+  .explore-experiment-copy { padding: 14px 10px 16px 13px; }
+  .explore-experiment:is(#experiment-color-orbit, #experiment-prism-grid) .explore-experiment-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 991px) {
+  .explore-orbit.practice-hero { display: none !important; }
+}
+
+@media (min-width: 992px) {
+  .explore-orbit.practice-hero { height: 78svh; min-height: 590px; }
+  .explore-orbit .practice-hero-copy .block-button { margin-top: 28px; }
+  main:not([data-motion]) .explore-orbit .orbit-items {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    height: 70px;
+    inset: 116px 20px auto;
+  }
+  main:not([data-motion]) .explore-orbit .orbit-item {
+    position: static;
+    width: 66px;
+    height: 66px;
+  }
+
+  .explore-lab {
+    min-height: 0;
+    padding-block: clamp(30px, 5vw, 70px) clamp(75px, 9vw, 130px);
+  }
+  .explore-lab-header { display: none; }
+  .explore-experiment:is(#experiment-moonbloom-valley, #experiment-halo) .explore-experiment-arrow {
+    display: inline-flex;
+    gap: 9px;
+    width: auto;
+    height: 44px;
+    padding-inline: 14px;
+    border-radius: 0;
+    font-weight: 700;
+  }
+  .explore-experiment:is(#experiment-moonbloom-valley, #experiment-halo) .explore-experiment-arrow span { display: inline; }
 }

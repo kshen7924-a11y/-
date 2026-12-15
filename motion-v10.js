@@ -318,7 +318,7 @@ export function initMotion(root = document.querySelector('main'), { motionDisabl
         const controls = doc.createElement('div');
         controls.className = 'stack-steps';
         controls.setAttribute('role', 'group');
-        controls.setAttribute('aria-label', '切换精选作品');
+        controls.setAttribute('aria-label', '切换预览作品');
         stage.before(controls);
         const originalTabIndices = cards.map(card => card.getAttribute('tabindex'));
         let currentIndex = -1;
@@ -326,7 +326,7 @@ export function initMotion(root = document.querySelector('main'), { motionDisabl
           const option = doc.createElement('button');
           option.type = 'button';
           const label = card.querySelector('h3')?.textContent || card.querySelector('img')?.alt || card.getAttribute('aria-label');
-          option.setAttribute('aria-label', label?.trim() || '精选作品 ' + (index + 1));
+          option.setAttribute('aria-label', label?.trim() || '作品 ' + (index + 1));
           option.textContent = String(index + 1);
           controls.append(option);
           listen(option, 'click', () => {

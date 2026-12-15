@@ -2,8 +2,18 @@ const image = (name, alt, width, height, kind) => ({
   src: `/assets/gemring-case/${name}.webp`, alt, width, height, kind
 });
 
+const ringDetail = image('amazon-product', '斜角产品图中的拉丝戒面和内圈', 1200, 1500, '商品图原稿');
+const fitTray = image('packaging-04', '指模内托 · 7–14 号各有一个卡位', 2000, 1125, '结构原稿');
+const fitGuide = image('amazon-sizing', '商品图 · 先试指模，再选戒指尺码', 1200, 1500, '商品图原稿');
+
 export const gemringCase = {
   hero: image('hero', 'GEMRING 智能戒指视觉设计，黑色与银色产品特写', 1728, 1080),
+  ringDetail,
+  sizeSelection: {
+    title: '买戒指之前，先选对尺码',
+    text: '商品图先解释怎样试戴，指模盒把 7–14 号按顺序放进八个卡位。用户在下单前有步骤可照着做，拿到指模后也能顺着编号找到要试的尺寸。',
+    images: [fitGuide, fitTray]
+  },
   role: '负责 Logo 与品牌识别、包装设计、电商主图与 A+ 详情视觉、广告素材及独立站视觉。',
   note: '来源：品牌规范、包装设计稿、电商与广告原稿、中文独立站实录。',
   sections: [
@@ -15,25 +25,25 @@ export const gemringCase = {
     },
     {
       id: 'packaging', nav: '包装', title: '从盒盖到每一个卡位',
-      text: '黑色外盒与侧掀内盒组织开箱。圆形卡位固定充电座，指模盒为八种尺寸分别留槽。',
+      text: '侧掀式内盒组织开箱顺序。充电座放入圆形内托，内外盒结构图交代折叠、开合与固定方式。',
       lead: image('packaging-mockup', 'GEMRING 黑色包装、内盒、充电座和线材', 1332, 1332, '包装效果图'),
       images: [
         image('packaging-01', '外包装盒展开与折叠结构', 2000, 1125, '结构原稿'),
         image('packaging-02', '内盒上下盖、围边与合页', 2000, 1125, '结构原稿'),
         image('packaging-03', '充电座内托与圆形卡位', 2000, 1125, '结构原稿'),
-        image('packaging-04', '指模内托与 7–14 号分槽', 2000, 1125, '结构原稿')
+        fitTray
       ]
     },
     {
       id: 'amazon', nav: '电商视觉', title: '从识别产品，到看懂怎么选',
-      text: '亚马逊主图先呈现戒指外观，再交代选尺与功能。A+ 详情和中文商品图用不同画幅展示 App 和佩戴场景。',
+      text: '主图交代产品外观，选尺之后才展开功能与佩戴方式。英文 A+ 让产品和 App 并排，中文商品图用图标和佩戴场景分担说明。',
       images: [],
       groups: [
         {
           title: '亚马逊英文商品图',
           images: [
-            image('amazon-product', '白底产品主图 · 黑色戒指斜角', 1200, 1500),
-            image('amazon-sizing', '商品图 · 选尺流程与指模', 1200, 1500),
+            ringDetail,
+            fitGuide,
             image('amazon-sleep-card', '商品图 · 睡眠功能界面', 1200, 1500)
           ]
         },

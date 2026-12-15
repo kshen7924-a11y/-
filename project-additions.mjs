@@ -6,6 +6,24 @@ export const projectAdditions = [
     "id": "lord",
     "subtitle": "游艇品牌识别与租赁推广提案",
     "description": "面向海外休闲租客的游艇品牌。从船体与船上物料延展到英文租赁推广。",
+    "curatedCase": {
+      "hero": "/assets/lord-additions/01-01.webp",
+      "source": "既有项目应用 · 实船标识",
+      "chapters": [
+        {
+          "title": "从远处的船身，到手边的用品",
+          "text": "船身上的标志需要让人从远处认出这艘船。到了导视与沙滩巾，标志缩小，依靠轮廓延续同一套识别。",
+          "source": "既有项目应用",
+          "sources": ["/assets/lord-additions/01-05.webp", "/assets/lord-additions/01-02.webp"]
+        },
+        {
+          "title": "从看到船，到发出一次询价",
+          "text": "海报先呈现完整船身。简册接着说明船上空间，询价页承接具体的租赁需求。",
+          "source": "作品集延展 · 租赁推广提案",
+          "sources": ["/assets/lord-additions/02-01.webp", "/assets/lord-additions/03-02.webp", "/assets/lord-additions/03-04.webp"]
+        }
+      ]
+    },
     "tags": [
       "标志设计",
       "船上物料",
@@ -140,6 +158,30 @@ export const projectAdditions = [
     "subtitle": "好友地图的品牌识别与 JAGA 角色应用",
     "description": "JAGAT 是好友地图社交应用。案例展示品牌识别、JAGA 角色规范与传播应用。",
     "role": "标志设计与视觉识别",
+    "curatedCase": {
+      "hero": "/assets/jagat-01.webp",
+      "source": "既有角色规范 · 三视图",
+      "chapters": [
+        {
+          "title": "让杯形标志先被认出来",
+          "text": "斜置的杯形图标与像素字标并用。放到手机桌面时，杯形图标独立出现，保留能在小尺寸下认出的轮廓。",
+          "source": "既有品牌规范 · 标志与应用图标",
+          "sources": ["/assets/jagat-additions/01-01.webp", "/assets/jagat-additions/02-01.webp"]
+        },
+        {
+          "title": "从手机桌面进入好友地图",
+          "text": "应用商店先用一张好友地图讲清产品，再用盲盒社媒卡片展示角色表情与玩法。",
+          "source": "既有应用 · 商店与社媒",
+          "sources": ["/assets/jagat-additions/03-01.webp", "/assets/jagat-additions/03-04.webp"]
+        },
+        {
+          "title": "把好友的位置画成见面的线索",
+          "text": "宣传提案用发亮的点和路径表现彼此的位置。到了城市大屏，保留了远处最容易认出的标题与标志。",
+          "source": "作品集延展 · 传播提案与大屏样机",
+          "sources": ["/assets/jagat-additions/04-01.webp", "/assets/jagat-additions/05-01.webp"]
+        }
+      ]
+    },
     "tags": [
       "品牌识别",
       "应用图标",
@@ -366,6 +408,30 @@ export const projectAdditions = [
     "title": "CHEERS!",
     "subtitle": "漂流瓶社交的标志与视觉识别",
     "description": "CHEERS! 把漂流瓶做成认识新朋友的入口。用户可以投出一句话或一段心情，收到回应后继续聊天。申凯负责 Logo 设计与整体 VI 方向，让手机桌面、商店介绍和社交宣传保持轻松的语气。",
+    "curatedCase": {
+      "hero": "/assets/cheers-additions/03-01.webp",
+      "source": "作品集重组 · 取用原应用商店画面",
+      "chapters": [
+        {
+          "title": "发出一句话，等来一次回应",
+          "text": "三张应用商店原稿依次展示分享心情、收到回应和继续聊天。深色底承托文字与头像，亮色集中在当前操作。",
+          "source": "既有应用 · 原应用商店素材",
+          "sources": ["/assets/cheers-additions/03-02.webp", "/assets/cheers-additions/03-03.webp", "/assets/cheers-additions/03-04.webp"]
+        },
+        {
+          "title": "把泡沫杯放上手机桌面",
+          "text": "杯沿的泡沫和斜向轮廓在图标上保持完整，让人能从应用图标认回品牌标志。",
+          "source": "既有品牌规范 · 图形与应用图标",
+          "sources": ["/assets/cheers-additions/01-03.webp", "/assets/cheers-additions/02-03.webp"]
+        },
+        {
+          "title": "把一次投递拍成一句招呼",
+          "text": "“Drop a hello.” 把投递心情画成一个具体动作。街景保留应用里的黑粉色调，玻璃瓶形象延续漂流瓶的比喻。",
+          "source": "作品集延展 · 含生成影像",
+          "sources": ["/assets/cheers-additions/04-01.webp", "/assets/cheers-additions/04-02.webp"]
+        }
+      ]
+    },
     "category": "brand",
     "label": "BRAND IDENTITY",
     "color": "#FD3A6A",
@@ -689,6 +755,18 @@ export const projectAdditions = [
     "title": "力禾品牌设计",
     "subtitle": "蓝白识别与品牌应用",
     "description": "力禾品牌设计的视觉识别以蓝白配色与竖向几何笔画为核心。案例选取标志、辅助图形和品牌应用设计稿，展示同一识别在平面、空间与日常物料中的呈现。",
+    "curatedCase": {
+      "hero": "/assets/lihe-additions/02-02.webp",
+      "source": "空间墙面应用效果稿",
+      "chapters": [
+        {
+          "title": "一组竖线，从字标铺到墙面",
+          "text": "竖向几何笔画构成中英文字标旁的品牌图形。墙面让线条沿空间延伸，手提袋用蓝底留出标志的识读空间。",
+          "source": "识别设计选页与应用效果稿",
+          "sources": ["/assets/lihe-additions/01-01.webp", "/assets/lihe-additions/01-02.webp", "/assets/lihe-additions/03-01.webp"]
+        }
+      ]
+    },
     "category": "brand",
     "label": "BRAND IDENTITY",
     "color": "#123C8D",

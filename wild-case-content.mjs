@@ -16,14 +16,14 @@ export const wildCase = {
     artwork('detail-axe', '弯月巨斧', '金属刃柄一体，保留单刃、连续镂空和完整长柄。')
   ],
   scenes: [
-    artwork('scene-moon-rock', '月环陨石', '用大尺度的行星环衬托孤身角色，远距离仍能读到毛束和斧形。', {layout: 'wide', width: 1536, height: 1024}),
+    artwork('scene-moon-rock', '月环陨石', '拉远之后，尖毛束和弯月长斧仍能在行星环前读成一组轮廓。', {featured: true, width: 1536, height: 1024}),
     artwork('scene-mountain', '风隘前的孤旅', '雾气拉开前后层次，留出角色和长柄道具的完整空间。'),
     artwork('scene-ridge', '雾岭远行', '改为肩扛姿态，保持毛束方向、折领和左腕红结。'),
     artwork('scene-coast', '暮光海岸', '落日暖光改变白绒的受光色，仍保留暗色衣料与金属的区分。'),
-    artwork('scene-moon-workshop', '午夜缝月工坊', '让低头缝补的动作承担叙事，表现小野耐心、专注的一面。'),
+    artwork('scene-moon-workshop', '午夜缝月工坊', '小野放下长斧，低头缝补月亮。低头、蜷腿和指尖的动作表现专注。', {featured: true, width: 1086, height: 1448}),
     artwork('scene-greenhouse', '温室里的微光旅伴', '冷暖光同时落在毛绒与金属上，保留轮廓的反差。'),
     artwork('scene-paper-boat', '雨巷里的红纸船', '把腕带的红色延伸到纸船，成为街景里一处明确的视线落点。'),
-    artwork('scene-rain-flower', '雨中为小花遮雨', '收住动作幅度，用身体朝向和护花动作表现温柔。')
+    artwork('scene-rain-flower', '雨中为小花遮雨', '小野蹲低身子，伸出一只手替小花挡雨。', {story: true, width: 1086, height: 1448})
   ],
   expressions: [
     artwork('expression-study', '六格面部表情', '就绪、好奇、微笑、坚定、疑惑、低落。保留毛束和异瞳，通过眼睑、视线与嘴角表达变化。', {width: 1536, height: 1024}),

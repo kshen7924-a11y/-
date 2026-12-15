@@ -41,6 +41,59 @@
 .case-editorial-heading { margin: 0 0 1em; font-size: clamp(1.65rem, 3vw, 3.2rem); font-weight: 850; line-height: 1.16; }
 .case-editorial-note { margin-top: 1.5rem; font-size: .875rem; color: #504b43; line-height: 1.6; overflow-wrap: anywhere; }
 
+.curated-case { background: #f7f5f0; }
+.curated-case-header {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(106px, 10vw, 152px) clamp(28px, 5vw, 72px);
+}
+.curated-case-header .case-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.8vw, 6.4rem);
+  letter-spacing: -.045em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.curated-case-subtitle { margin: .85em 0 .35em; font-size: clamp(1.04rem, 1.65vw, 1.38rem); font-weight: 750; }
+.curated-case :is(.body-copy, .case-editorial-role dd) { font-size: clamp(.99rem, 1.22vw, 1.12rem); line-height: 1.75; }
+.curated-case-header .case-editorial-role { border-inline-start: 3px solid var(--curated-accent); padding-inline-start: .85rem; }
+.curated-case-section { border-top: 1px solid #1c1a171e; padding-block: clamp(26px, 4.5vw, 64px); }
+.curated-case-section-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: end;
+  gap: clamp(.65rem, 3vw, 3rem);
+  margin-bottom: clamp(17px, 2.6vw, 38px);
+}
+.curated-case-section-copy h2 { margin: 0; font-size: clamp(1.55rem, 3.15vw, 3.5rem); line-height: 1.18; text-wrap: balance; }
+.curated-case-source { margin: 0 0 .6em; font-size: .875rem; font-weight: 750; color: #50463d; }
+.curated-case-section-copy > p { margin: 0; }
+.curated-case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.9vw, 28px);
+  align-items: start;
+}
+.curated-case-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.curated-case-image { margin: 0; min-width: 0; }
+.curated-case-image button { display: block; width: 100%; padding: 0; border: 0; background: #e7e3dc; cursor: zoom-in; }
+.curated-case-image img { display: block; width: 100%; height: auto; }
+.curated-case-header .curated-case-image img { max-height: 560px; object-fit: contain; }
+.curated-case-image figcaption { padding-top: .55em; color: #50463d; font-size: .875rem; line-height: 1.55; overflow-wrap: anywhere; }
+.curated-case-archive { padding-block: 0 clamp(32px, 5vw, 72px); }
+.curated-case-archive details { border-block: 1px solid #1c1a1733; }
+.curated-case-archive summary { padding-block: .9rem; font-size: 1rem; font-weight: 750; cursor: pointer; }
+.curated-case-archive .case-editorial-note { margin: 0 0 .9rem; }
+.curated-case-archive .curated-case-grid { padding-bottom: 1.25rem; }
+
 @media (max-width: 760px) {
   .case-editorial .case-visual { height: clamp(202px, 70vw, 450px); }
+  .curated-case-header, .curated-case-section-copy { grid-template-columns: minmax(0, 1fr); }
+  .curated-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .curated-case-grid[data-count] { grid-template-columns: minmax(0, 1fr); }
 }

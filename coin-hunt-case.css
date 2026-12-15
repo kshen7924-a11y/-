@@ -35,13 +35,13 @@
   position: relative;
   padding-top: clamp(108px, 10vw, 154px);
   background:
-    radial-gradient(ellipse at 69% 36%, #2f3b29 0, #1c241b 42%, transparent 72%),
-    var(--ch-dark);
+    radial-gradient(ellipse at 74% 76%, #661b0d 0, #290c08 30%, transparent 64%),
+    #0d0a09;
 }
 
 .coin-hunt-case .ch-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: center;
   gap: clamp(23px, 3.7vw, 61px);
   padding-bottom: clamp(30px, 5vw, 70px);
@@ -50,7 +50,7 @@
 .coin-hunt-case .ch-jump a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .coin-hunt-case .ch-hero h1 {
   margin-top: 8px;
-  font: 900 clamp(57px, 8.1vw, 126px)/.82 var(--display, "Arial Narrow", sans-serif);
+  font: 900 clamp(55px, 6.4vw, 102px)/.86 var(--display, "Arial Narrow", sans-serif);
   letter-spacing: -.076em;
 }
 
@@ -75,25 +75,13 @@
 }
 
 .coin-hunt-case .ch-role span { color: var(--ch-gold); font-size: 11px; }
-.coin-hunt-case .ch-opening-visuals {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, .73fr);
-  align-items: start;
-  gap: clamp(12px, 2vw, 25px);
-}
 .coin-hunt-case .ch-hero-art {
   position: relative;
-  border: 1px solid #e0c58272;
-  padding: clamp(5px, .8vw, 11px);
-  background:
-    repeating-radial-gradient(ellipse at 46% 66%, transparent 0 37px, #d4d8a80a 38px 39px, transparent 40px 56px),
-    #141c14;
-  box-shadow: 9px 9px 0 #0b100b8a;
+  width: min(100%, clamp(270px, 45svh, 420px));
+  justify-self: center;
 }
 
-.coin-hunt-case .ch-hero-art .ch-art { --ch-art-bg: #141c14; }
-.coin-hunt-case .ch-hero-art--coin .ch-art { --ch-art-ratio: 1; }
-.coin-hunt-case .ch-hero-art--campaign .ch-art { --ch-art-ratio: 9 / 16; }
+.coin-hunt-case .ch-hero-art .ch-art { --ch-art-bg: #100707; --ch-art-ratio: 9 / 16; border-color: #ffc38c5c; }
 .coin-hunt-case .ch-hero-art figcaption { padding: 7px 2px 0; color: var(--ch-muted); }
 .coin-hunt-case .ch-jump {
   display: flex;
@@ -219,6 +207,11 @@
 .coin-hunt-case .ch-path h4 { font-size: 16px; }
 .coin-hunt-case .ch-path li p { color: var(--ch-muted); font-size: 13px; }
 .coin-hunt-case .ch-note { margin-top: 16px; color: var(--ch-muted); font-size: 12px; }
+.coin-hunt-case .ch-officer { margin-top: clamp(28px, 4vw, 56px); border-top: 1px solid var(--ch-rule); padding-top: 22px; }
+.coin-hunt-case .ch-officer header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+.coin-hunt-case .ch-officer h3 { font-size: clamp(23px, 3vw, 38px); }
+.coin-hunt-case .ch-officer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px); }
+.coin-hunt-case .ch-officer-grid .ch-art { --ch-art-bg: #232a20; --ch-art-ratio: 4 / 5; }
 .coin-hunt-case .ch-identity {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
@@ -230,20 +223,16 @@
 
 .coin-hunt-case .ch-identity h3 { margin: 7px 0; font-size: clamp(20px, 2.7vw, 39px); line-height: 1.15; letter-spacing: -.05em; }
 .coin-hunt-case .ch-identity > div p:last-child { max-width: 33em; color: var(--ch-muted); }
-.coin-hunt-case .ch-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(21px, 3vw, 44px) 0; }
-.coin-hunt-case .ch-subnav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 42px;
+.coin-hunt-case .ch-details { margin-top: clamp(18px, 3vw, 40px); }
+.coin-hunt-case .ch-details > summary {
+  padding: 12px 16px;
   border: 1px solid var(--ch-rule);
-  padding: 7px 12px;
-  font-size: 13px;
+  cursor: pointer;
   font-weight: 800;
 }
-
-.coin-hunt-case .ch-subnav a:hover { background: var(--ch-gold); }
-.coin-hunt-case .ch-subnav small { color: #705720; font-size: 10px; font-variant-numeric: tabular-nums; }
+.coin-hunt-case .ch-details > summary:hover { color: var(--ch-dark); background: var(--ch-gold); }
+.coin-hunt-case .ch-details > div { padding-top: clamp(14px, 2vw, 26px); }
+.coin-hunt-case .ch-coin-selection { margin-top: clamp(22px, 4vw, 54px); }
 .coin-hunt-case .ch-coin-group + .ch-coin-group { margin-top: clamp(32px, 6vw, 86px); }
 .coin-hunt-case .ch-coin-group > h3 {
   border-top: 1px solid var(--ch-rule);
@@ -259,6 +248,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(11px, 1.8vw, 24px);
 }
+.coin-hunt-case .ch-coin-selection .ch-coin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .coin-hunt-case .ch-coin {
   display: grid;
@@ -340,8 +330,7 @@
 
 .coin-hunt-case .ch-partner--full { grid-template-columns: minmax(0, 1fr); }
 .coin-hunt-case .ch-partner--full > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 22px; }
-.coin-hunt-case .ch-partner--full .ch-partner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.coin-hunt-case .ch-partner--full .ch-figure--primary { grid-column: span 2; }
+.coin-hunt-case .ch-partner--full .ch-figure--primary { grid-column: 1 / -1; width: min(100%, 840px); justify-self: center; }
 .coin-hunt-case .ch-partner-grid .ch-art { --ch-art-bg: #e0d5c0; --ch-art-ratio: 5 / 4; }
 .coin-hunt-case .ch-partner--full .ch-figure--primary .ch-art { --ch-art-ratio: 16 / 8; }
 .coin-hunt-case .ch-figure--long .ch-art img { object-fit: cover; object-position: top; }
@@ -358,7 +347,6 @@
 .coin-hunt-case .ch-decisions dt { margin-bottom: 5px; font-size: 15px; font-weight: 800; }
 .coin-hunt-case .ch-decisions dd { color: var(--ch-muted); font-size: 13px; }
 .coin-hunt-case .ch-film { width: 100%; max-height: 72svh; border: 1px solid var(--ch-rule); background: #0b0f0b; }
-.coin-hunt-case .ch-end { display: flex; flex-wrap: wrap; gap: 9px; margin-top: clamp(22px, 4vw, 55px); }
 .coin-hunt-case .ch-button {
   display: inline-flex;
   align-items: center;
@@ -373,19 +361,20 @@
 }
 
 .coin-hunt-case .ch-button:hover { background: var(--ch-gold); color: var(--ch-dark); }
-.coin-hunt-case :is(a, button):focus-visible { outline-color: #a36713; outline-offset: 4px; }
-.coin-hunt-case [data-theme="dark"] :is(a, button):focus-visible { outline-color: var(--ch-gold); }
+.coin-hunt-case :is(a, button, summary):focus-visible { outline: 2px solid #a36713; outline-offset: 4px; }
+.coin-hunt-case [data-theme="dark"] :is(a, button, summary):focus-visible { outline-color: var(--ch-gold); }
 
 @media (max-width: 920px) {
   .coin-hunt-case .ch-partner { grid-template-columns: minmax(0, 1fr); }
-  .coin-hunt-case .ch-partner--full .ch-partner-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .coin-hunt-case .ch-region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .coin-hunt-case .ch-coin-selection .ch-coin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
   .coin-hunt-case .ch-hero { padding-top: 84px; }
   .coin-hunt-case :is(.ch-hero-grid, .ch-section-head, .ch-identity, .ch-paths, .ch-coin-grid) { grid-template-columns: minmax(0, 1fr); }
   .coin-hunt-case .ch-hero h1 { font-size: clamp(58px, 14.2vw, 96px); }
+  .coin-hunt-case .ch-hero-art { width: min(100%, 360px); }
   .coin-hunt-case .ch-project-title { margin-top: 17px; }
   .coin-hunt-case .ch-role { margin-top: 15px; }
   .coin-hunt-case .ch-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5px; }
@@ -395,7 +384,10 @@
   .coin-hunt-case .ch-stat strong { font-size: clamp(24px, 7.1vw, 48px); }
   .coin-hunt-case .ch-stat p:not(.ch-label) { font-size: 12px; }
   .coin-hunt-case .ch-region-grid,
-  .coin-hunt-case .ch-partner .ch-partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coin-hunt-case .ch-partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coin-hunt-case .ch-coin-selection .ch-coin-grid { grid-template-columns: minmax(0, 1fr); }
+  .coin-hunt-case .ch-officer-grid figcaption strong { font-size: 12px; }
+  .coin-hunt-case .ch-officer-grid .ch-art > span { width: 23px; height: 23px; right: 3px; bottom: 3px; }
   .coin-hunt-case .ch-partner .ch-figure--primary { grid-column: 1 / -1; }
   .coin-hunt-case .ch-partner .ch-figure--primary .ch-art { --ch-art-ratio: 16 / 10; }
   .coin-hunt-case .ch-figure figcaption strong { font-size: 13px; }

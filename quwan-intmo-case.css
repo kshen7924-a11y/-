@@ -70,7 +70,11 @@
 .quwan-figure small { font-size: .8em; font-weight: 800; }
 .quwan-mockup small { border: 1px solid currentColor; padding: .15em .5em; }
 .quwan-section--leasing .quwan-gallery { grid-template-columns: minmax(0, 1.55fr) minmax(0, .78fr); align-items: start; }
-.quwan-section--wayfinding .quwan-gallery .quwan-figure:nth-child(3) small { border: 1px solid currentColor; padding: .15em .5em; }
+.quwan-section--leasing .quwan-mockup { margin: clamp(24px, 3.5vw, 52px) auto 0; }
+.quwan-wayfinding-proof .quwan-figure:nth-child(3) small { border: 1px solid currentColor; padding: .15em .5em; }
+.quwan-more { margin-top: clamp(24px, 3.5vw, 52px); border-block: 1px solid var(--qw-rule); }
+.quwan-more summary { padding: .9em 0; font-weight: 800; cursor: pointer; }
+.quwan-more .quwan-gallery { padding-block: .45em 1rem; }
 .quwan-section--advertising .quwan-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 740px; margin-inline: auto; }
 .quwan-end { padding-block: clamp(36px, 6vw, 90px); }
 .quwan-end p { margin-top: .8em; }

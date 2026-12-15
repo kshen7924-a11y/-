@@ -13,7 +13,7 @@ function coin(key, title, group) {
 }
 
 export const coinHuntCase = {
-  hero: art('hero', '寻宝预告 · 原始活动插画'),
+  hero: {...art('bite-the-fortune', '咬住财富 · 寻宝活动主视觉'), width: 1080, height: 1920},
   logo: art('logo-board', '中英文活动标志'),
   materials: [
     art('coins/base-material-gold', '基础款 · 金色效果'),

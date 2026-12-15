@@ -130,50 +130,6 @@
   background: #101013;
 }
 
-.halo-experiment {
-  color: #f3f0ed;
-  background: #101013;
-  padding: clamp(90px, 8vw, 120px) var(--gutter) clamp(24px, 5vw, 64px);
-}
-
-.halo-experiment-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem 1.25rem;
-  margin-bottom: 1rem;
-}
-.halo-experiment-heading > div { margin-inline-end: auto; }
-.halo-experiment-heading h1 {
-  margin: 0;
-  font-size: clamp(1.45rem, 3vw, 2.65rem);
-  line-height: 1.1;
-  letter-spacing: -.04em;
-}
-.halo-experiment-heading p { margin: .28em 0 0; color: #b7b3bd; }
-.halo-experiment-heading a {
-  color: inherit;
-  margin: 0;
-  white-space: nowrap;
-}
-.halo-experiment-heading .halo-expand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding-inline: .85rem;
-  border: 1px solid #716e79;
-  border-radius: 8px;
-}
-.halo-experiment-frame {
-  display: block;
-  width: 100%;
-  height: clamp(520px, 76svh, 850px);
-  border: 1px solid #403d48;
-  border-radius: 16px;
-  background: #151517;
-}
-
 .exp-color-orbit {
   --orbit-hue: 252deg;
   --exp-ink: #eef1ff;
@@ -320,8 +276,6 @@
 }
 
 @media (max-width: 780px) {
-  .halo-experiment-frame { height: max(610px, 76svh); }
-
   .exp-inner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;

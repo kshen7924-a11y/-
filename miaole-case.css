@@ -113,6 +113,15 @@
   letter-spacing: .035em;
 }
 
+.miaole-more {
+  margin-top: clamp(18px, 3vw, 36px);
+  border-block: 1px solid var(--miaole-line);
+}
+
+.miaole-more summary { padding-block: .7em; color: var(--miaole-moss); font-weight: 700; cursor: pointer; }
+.miaole-more .miaole-illustrations { margin: 0 0 1em; }
+.miaole-ecommerce-lead { max-width: 860px; margin-inline: auto; }
+
 .miaole-hero-image .miaole-media-button {
   display: grid;
   place-items: center;

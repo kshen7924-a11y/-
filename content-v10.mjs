@@ -216,34 +216,47 @@ export const projects = [
 ].map(project => ({...project, ...projectCovers[project.id]}));
 
 const posterEntries = [
-  ['poster-01', 'JAGAT', '字体与版式', 'creative'],
-  ['poster-06', 'HEARTBEAT SIGNAL', '3D 视觉探索', '3d'],
-  ['poster-19', 'JAGAT / RED', '材质与光影', '3d'],
-  ['poster-20', 'YOUR WORLD', '邮筒与宇宙', '3d'],
-  ['poster-18', 'FRIENDS BY YOUR SIDE', '3D 视觉', '3d'],
-  ['poster-02', '透明杯体视觉', '材质探索', '3d'],
-  ['poster-04', '三月视觉练习', '视觉探索', 'creative'],
-  ['poster-09', '五月视觉练习', '3D 视觉', '3d'],
-  ['poster-15', '大西瓜', '视觉探索', 'creative'],
-  ['poster-11', '咬住财富', '活动视觉', 'operations'],
-  ['poster-14', '复古摩托集合', '版式探索', 'creative'],
-  ['poster-12', '哪吒', '视觉探索', 'illustration'],
-  ['poster-05', '骑行视觉', '海报设计', 'creative'],
-  ['poster-08', '万圣节海报', '活动视觉', 'operations'],
-  ['poster-17', '卷轴寻宝', '活动视觉', 'operations'],
-  ['poster-16', '成都寻宝', '活动视觉', 'operations'],
-  ['poster-07', 'JAGAT 商店', '活动视觉', 'operations'],
-  ['poster-10', '印尼专场', '活动视觉', 'operations'],
-  ['poster-03', 'COIN HUNT', '活动视觉', 'operations'],
-  ['poster-13', '联名活动', '视觉设计', 'illustration']
+  ['poster-24', '今天，戴点什么？', 'Z时代智能戒指', 'creative', 600, 800],
+  ['poster-25', '接住，到你了！', 'Z时代智能戒指', 'creative', 600, 800],
+  ['poster-26', '这一身，就搭这枚。', 'Z时代智能戒指', 'creative', 600, 800],
+  ['poster-27', '今天的状态非常 OK！', 'Z时代智能戒指', 'creative', 600, 800],
+  ['poster-28', '当心，我圈住你了', 'Z时代智能戒指', 'creative', 600, 800],
+  ['poster-29', 'XMAS MART', '海报设计', 'creative', 600, 800],
+  ['poster-30', 'BOO EXPRESS', '海报设计', 'creative', 600, 800],
+  ['poster-31', '小野开箱', '海报设计', 'creative', 600, 800],
+  ['poster-32', '平安夜 · 铃声凝雪', '海报设计', 'creative', 600, 800],
+  ['poster-21', '水枪派对', '活动海报', 'operations', 480, 640],
+  ['poster-22', '小野 · 桌面日常', 'IP 场景海报', '3d', 480, 600],
+  ['poster-23', '小野 · 上楼开工', 'Y2K 角色海报', '3d', 480, 640],
+  ['poster-01', 'JAGAT', '字体与版式', 'creative', 675, 900],
+  ['poster-06', 'HEARTBEAT SIGNAL', '3D 视觉探索', '3d', 675, 900],
+  ['poster-19', 'JAGAT / RED', '材质与光影', '3d', 506, 900],
+  ['poster-20', 'YOUR WORLD', '邮筒与宇宙', '3d', 675, 900],
+  ['poster-18', 'FRIENDS BY YOUR SIDE', '3D 视觉', '3d', 675, 900],
+  ['poster-02', '透明杯体视觉', '材质探索', '3d', 675, 900],
+  ['poster-04', '朋友尽在身边', 'JAGAT · 杯体光影', 'creative', 506, 900],
+  ['poster-09', '液态情绪', 'JAGAT · 材质与光效', '3d', 506, 900],
+  ['poster-15', '大西瓜', '视觉探索', 'creative', 675, 900],
+  ['poster-11', '咬住财富', '活动视觉', 'operations', 506, 900],
+  ['poster-14', '复古摩托集合', '版式探索', 'creative', 675, 900],
+  ['poster-12', '哪吒', '视觉探索', 'illustration', 506, 900],
+  ['poster-05', '骑行视觉', '海报设计', 'creative', 415, 900],
+  ['poster-08', '万圣节海报', '活动视觉', 'operations', 415, 900],
+  ['poster-17', '卷轴寻宝', '活动视觉', 'operations', 506, 900],
+  ['poster-16', '成都寻宝', '活动视觉', 'operations', 506, 900],
+  ['poster-07', 'JAGAT 商店', '活动视觉', 'operations', 506, 900],
+  ['poster-10', '印尼专场', '活动视觉', 'operations', 506, 900],
+  ['poster-03', 'COIN HUNT', '活动视觉', 'operations', 569, 900],
+  ['poster-13', '联名活动', '视觉设计', 'illustration', 506, 900]
 ];
 
-export const posters = posterEntries.map(([id, title, caption, category]) => ({
+export const posters = posterEntries.map(([id, title, caption, category, width, height]) => ({
   id,
   title,
   caption,
   category,
   src: `/assets/${id}.webp`,
+  width, height,
   thumb: `/assets/${id}-thumb.webp`
 }));
 
@@ -279,16 +292,18 @@ export const pendingProjects = [
 export const motionStudies = [
   {
     id: 'video-may',
-    title: '五月练习 · 动效',
+    title: '液态情绪 · 动效',
     caption: '现有动效选录',
     src: '/assets/video-may.mp4',
-    poster: '/assets/video-may.webp'
+    poster: '/assets/video-may.webp',
+    width: 720, height: 1280
   },
   {
     id: 'video-treasure',
     title: '卷轴寻宝 · 动效',
     caption: 'JAGAT 寻宝活动视觉选录',
     src: '/assets/video-treasure.mp4',
-    poster: '/assets/video-treasure.webp'
+    poster: '/assets/video-treasure.webp',
+    width: 720, height: 1280
   }
 ];
