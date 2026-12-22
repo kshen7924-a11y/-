@@ -216,6 +216,63 @@ export const projects = [
 ].map(project => ({...project, ...projectCovers[project.id]}));
 
 const posterEntries = [
+  // 海报墙与大图共用此顺序。新批次放在最前，同批保持原顺序，保留原 ID 和链接。
+  // 2026-12-17 下午第二批
+  ['poster-73', '身份都是自己给的', '出门在外，身份都是自己给的', 'creative', 540, 960],
+  ['poster-74', '以身入局，玩的就是心跳', '当代青年发疯生存法则', 'creative', 600, 800],
+  ['poster-75', '快乐人类001号', '精神解压限定款', 'creative', 600, 800],
+  ['poster-76', '今天脑子不在家', '精神出逃 · 当代青年离线声明', 'creative', 600, 800],
+  ['poster-77', '只要我不急，急的就是世界', '打工人日常生存切片', 'creative', 600, 800],
+  ['poster-78', 'PLANTOPIA', '植托邦 · 生物重力位移', '3d', 600, 800],
+  ['poster-79', 'RESONANCE', '虹彩共振与流体声波实验展', '3d', 600, 800],
+  ['poster-80', 'HYBRID NATURE', '植物与机械混合体 · 多巴胺神经共生试验', '3d', 600, 800],
+
+  // 2026-12-17 下午第一批
+  ['poster-58', '拟态共振', 'HYPER-RESONANCE', 'creative', 600, 800],
+  ['poster-59', '記憶の変容', 'METAMORPHOSIS OF MEMORY', '3d', 600, 800],
+  ['poster-60', '重力の静黙', 'THE WEIGHT OF SILENCE', '3d', 600, 800],
+  ['poster-61', '風の呼吸', 'THE BREATH OF WIND', 'illustration', 600, 800],
+  ['poster-62', '森の記憶', 'THE FOREST HAS A HEARTBEAT', 'illustration', 600, 800],
+  ['poster-63', '空想飛行', 'THE ARCHITECTURE OF FLIGHT', 'illustration', 600, 800],
+  ['poster-64', '寂静生光', 'SILENT NIGHT · 12.24', 'creative', 600, 800],
+  ['poster-65', 'THE TORN NIGHT', '世界在半梦半醒间，偷偷留了一盏灯。', 'creative', 600, 800],
+  ['poster-66', '只要灯火亮起', 'JAGAT 果汁 · 0m 已到达', 'operations', 600, 800],
+  ['poster-67', '平安夜的每一步', 'JAGAT 果汁 · 平安夜特辑', 'operations', 600, 800],
+  ['poster-68', '圣诞在身边', 'JAGAT 果汁 · 圣诞特辑', 'operations', 600, 800],
+  ['poster-69', '30天的足迹', 'JAGAT 果汁 · 时光足迹', 'operations', 600, 800],
+  ['poster-70', '连点“想你”', 'JAGAT 果汁 · 屏幕心跳互动', 'operations', 600, 800],
+  ['poster-71', '把你抓到身边', 'JAGAT 果汁 · 实时定位', 'operations', 600, 800],
+  ['poster-72', '100% · 爱不关机', 'JAGAT 果汁 · 实时电量共享', 'operations', 600, 800],
+
+  // 2026-12-16 下午
+  ['poster-45', '东方未映 · 莫啼', '东方未映 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-46', '东方未映 · 门外神', '东方未映 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-47', '东方未映 · 散戏', '东方未映 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-48', '东方未映 · 一两春', '东方未映 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-49', '东方未映 · 应声', '东方未映 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-50', '人间奇谭 · 惊蛰', '人间奇谭 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-51', '人间奇谭 · 养家', '人间奇谭 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-52', '人间奇谭 · 入戏', '人间奇谭 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-53', '人间奇谭 · 借光', '人间奇谭 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-54', '人间奇谭 · 吞日', '人间奇谭 · 动画电影先导海报', 'creative', 600, 800],
+  ['poster-55', '把附近，变成见面', 'JAGAT 果汁 · 地图社交', 'operations', 720, 1102],
+  ['poster-56', '把好友，拽出家门', 'JAGAT 果汁 · 地图社交', 'operations', 720, 1102],
+  ['poster-57', '把城市，玩成乐园', 'JAGAT 果汁 · 地图社交', 'operations', 720, 1102],
+
+  // 2026-12-16 上午
+  ['poster-33', '局部有雨', '降雨半径 30 cm', 'creative', 540, 960],
+  ['poster-34', 'FULL TILT', 'ALL IN. NO COASTING.', 'creative', 540, 960],
+  ['poster-35', 'CENDRE', 'What fire leaves behind.', 'creative', 540, 960],
+  ['poster-36', 'I’M FINE.', 'SMILE RETENTION 100%', 'creative', 540, 960],
+  ['poster-37', '离场', '掌声还在。', 'creative', 540, 960],
+  ['poster-38', 'BOSS直招', '现挑现上岗', 'creative', 540, 960],
+  ['poster-39', 'DON’T LOOK DOWN', 'YOU JUST DID.', 'creative', 540, 960],
+  ['poster-40', '一线', '别挂，我在听。', 'creative', 540, 960],
+  ['poster-41', 'JAZZ', 'MISS A BEAT. MAKE A NEW ONE.', 'creative', 540, 960],
+  ['poster-43', 'SOFT', 'Hold me like this.', 'creative', 540, 960],
+  ['poster-44', 'ECHO', 'THE CITY ANSWERS BACK.', 'creative', 540, 960],
+
+  // 2026-12-11
   ['poster-24', '今天，戴点什么？', 'Z时代智能戒指', 'creative', 600, 800],
   ['poster-25', '接住，到你了！', 'Z时代智能戒指', 'creative', 600, 800],
   ['poster-26', '这一身，就搭这枚。', 'Z时代智能戒指', 'creative', 600, 800],
@@ -224,10 +281,12 @@ const posterEntries = [
   ['poster-29', 'XMAS MART', '海报设计', 'creative', 600, 800],
   ['poster-30', 'BOO EXPRESS', '海报设计', 'creative', 600, 800],
   ['poster-31', '小野开箱', '海报设计', 'creative', 600, 800],
-  ['poster-32', '平安夜 · 铃声凝雪', '海报设计', 'creative', 600, 800],
-  ['poster-21', '水枪派对', '活动海报', 'operations', 480, 640],
+
+  // 2026-12-08
   ['poster-22', '小野 · 桌面日常', 'IP 场景海报', '3d', 480, 600],
   ['poster-23', '小野 · 上楼开工', 'Y2K 角色海报', '3d', 480, 640],
+
+  // 早期作品
   ['poster-01', 'JAGAT', '字体与版式', 'creative', 675, 900],
   ['poster-06', 'HEARTBEAT SIGNAL', '3D 视觉探索', '3d', 675, 900],
   ['poster-19', 'JAGAT / RED', '材质与光影', '3d', 506, 900],
@@ -238,16 +297,14 @@ const posterEntries = [
   ['poster-09', '液态情绪', 'JAGAT · 材质与光效', '3d', 506, 900],
   ['poster-15', '大西瓜', '视觉探索', 'creative', 675, 900],
   ['poster-11', '咬住财富', '活动视觉', 'operations', 506, 900],
-  ['poster-14', '复古摩托集合', '版式探索', 'creative', 675, 900],
   ['poster-12', '哪吒', '视觉探索', 'illustration', 506, 900],
-  ['poster-05', '骑行视觉', '海报设计', 'creative', 415, 900],
   ['poster-08', '万圣节海报', '活动视觉', 'operations', 415, 900],
   ['poster-17', '卷轴寻宝', '活动视觉', 'operations', 506, 900],
   ['poster-16', '成都寻宝', '活动视觉', 'operations', 506, 900],
   ['poster-07', 'JAGAT 商店', '活动视觉', 'operations', 506, 900],
   ['poster-10', '印尼专场', '活动视觉', 'operations', 506, 900],
   ['poster-03', 'COIN HUNT', '活动视觉', 'operations', 569, 900],
-  ['poster-13', '联名活动', '视觉设计', 'illustration', 506, 900]
+  ['poster-13', '联名活动', '视觉设计', 'illustration', 506, 900],
 ];
 
 export const posters = posterEntries.map(([id, title, caption, category, width, height]) => ({
