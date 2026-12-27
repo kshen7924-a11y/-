@@ -342,7 +342,6 @@ function setFilmMode(enabled) {
 function openGallery(trigger) {
   previousFocus = trigger;
   const group = trigger.dataset.gallery;
-  if (group === 'ai-films') setFilmMode(true);
   const unique = new Map();
   document.querySelectorAll('[data-zoom]').forEach(button => {
     const responsive = button.closest('[data-gallery-responsive]');
@@ -359,6 +358,7 @@ function openGallery(trigger) {
   const fit = document.querySelector('[data-viewer-fit]');
   fit.textContent = '原始尺寸';
   fit.setAttribute('aria-pressed', 'false');
+  if (group === 'ai-films') setFilmMode(true);
   viewer.showModal();
   document.body.classList.add('viewer-open');
   showGalleryImage(Math.max(index, 0));
