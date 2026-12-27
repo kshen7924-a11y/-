@@ -313,6 +313,10 @@ function showGalleryImage(index) {
     viewerVideo.src = item.video;
     viewerVideo.poster = item.src;
     viewerVideo.setAttribute('aria-label', item.title);
+    if (viewer.classList.contains('is-film')) {
+      // Keep native controls available if the browser requires another tap.
+      viewerVideo.play().catch(() => {});
+    }
   } else {
     viewerVideo.removeAttribute('src');
     viewerVideo.load();
@@ -328,9 +332,17 @@ function showGalleryImage(index) {
   fit.hidden = Boolean(item.video);
 }
 
+function setFilmMode(enabled) {
+  viewer.classList.toggle('is-film', enabled);
+  viewer.querySelector('[data-viewer-prev]').setAttribute('aria-label', enabled ? '上一部短片' : '上一张');
+  viewer.querySelector('[data-viewer-next]').setAttribute('aria-label', enabled ? '下一部短片' : '下一张');
+  viewer.querySelector('[data-viewer-close]').setAttribute('aria-label', enabled ? '关闭短片' : '关闭大图');
+}
+
 function openGallery(trigger) {
   previousFocus = trigger;
   const group = trigger.dataset.gallery;
+  if (group === 'ai-films') setFilmMode(true);
   const unique = new Map();
   document.querySelectorAll('[data-zoom]').forEach(button => {
     const responsive = button.closest('[data-gallery-responsive]');
@@ -359,6 +371,12 @@ function closeViewer() {
 
 viewer.addEventListener('close', () => {
   viewerVideo.pause();
+  if (viewer.classList.contains('is-film')) {
+    viewerVideo.removeAttribute('src');
+    viewerVideo.removeAttribute('poster');
+    viewerVideo.load();
+    setFilmMode(false);
+  }
   document.body.classList.remove('viewer-open');
   focusTarget(previousFocus?.isConnected ? previousFocus : null);
 });

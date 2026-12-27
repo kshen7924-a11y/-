@@ -5,18 +5,21 @@
 
 
 .explore-lab-header,
-.explore-experiments {
+.explore-experiments,
+.explore-films {
   max-width: 1360px;
   margin-inline: auto;
 }
 
-.explore-lab-header h2 {
+.explore-lab-header h2,
+.explore-films h2 {
   margin: 0 0 clamp(30px, 5vw, 66px);
   font: 900 clamp(2.6rem, 8.65vw, 8.5rem)/1.06 "Roboto Condensed", "PingFang SC", "Microsoft YaHei", sans-serif;
   letter-spacing: -.065em;
 }
 
-.explore-lab-header h2 span {
+.explore-lab-header h2 span,
+.explore-films h2 span {
   display: inline-block;
   padding-inline-start: .08em;
   color: var(--blue);
@@ -173,4 +176,76 @@
     font-weight: 700;
   }
   .explore-experiment:is(#experiment-moonbloom-valley, #experiment-halo) .explore-experiment-arrow span { display: inline; }
+}
+
+.explore-films {
+  margin-top: clamp(68px,9vw,132px);
+  scroll-margin-top: 18px;
+}
+.film-grid {
+  display: grid;
+  grid-template-columns: 53fr 21fr 24fr;
+  gap: clamp(14px,2.3vw,32px);
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}
+.film-grid li { display: grid; min-width: 0; }
+.film-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #d7d6d3;
+  border-radius: 18px;
+}
+.film-still {
+  position: relative;
+  overflow: hidden;
+  background: #101114;
+  border-radius: 11px;
+}
+.film-grid li:first-child .film-still { width: 100%; aspect-ratio: 53 / 30; }
+.film-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-still time {
+  position: absolute; right: 12px; bottom: 12px; color: white;
+  background: rgba(0,0,0,.72); padding: 5px 9px; border-radius: 6px;
+  font: 500 13px/1.15 Arial,sans-serif; font-variant-numeric: tabular-nums;
+}
+.film-caption {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: clamp(12px,1.6vw,23px) clamp(7px,1vw,16px);
+}
+.film-caption h3 { font-size: clamp(18px,2vw,30px); margin: 0; letter-spacing: -.025em; }
+.film-caption span {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  color: var(--blue); border-radius: 50%; border: 1px solid var(--blue);
+}
+.film-caption svg { width: 17px; height: 17px; }
+.film-card:is(:hover,:focus-visible) .film-caption span { background: var(--blue); color: #fff; }
+.art-viewer.is-film { background: #101114; color: #fff; }
+.is-film .viewer-stage { background: #000; padding: 0; overflow: hidden; }
+.is-film .viewer-stage video { width: 100%; height: 100%; object-fit: contain; }
+.is-film :is(.viewer-toolbar,.viewer-bottom) { border-color: #333; }
+.is-film .viewer-toolbar p { font-size: 15px; }
+.is-film button { font-size: 13px; }
+.is-film .viewer-bottom button { width: 42px; height: 40px; }
+.is-film button:is(:hover,:focus-visible) { background: var(--blue); }
+@media (max-width: 850px) {
+  .film-grid { grid-template-columns: 1fr 1fr; }
+  .film-grid li:first-child { grid-column: 1/-1; }
+  .film-grid li:nth-child(2) .film-still { aspect-ratio: 2/3; }
+}
+@media (max-width: 490px) {
+  .film-grid { grid-template-columns: 1fr; }
+  .film-grid li:nth-child(3) .film-still { aspect-ratio: 800/1006; }
+}
+
+.film-grid li:only-child { grid-column: 1/-1; width: min(100%,420px); }
+.film-grid li:only-child .film-still { aspect-ratio: 2/3; }
+.is-film .viewer-bottom { visibility: hidden; }
+@media (min-width: 760px) {
+  .explore-films { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,2.3vw,32px); border-top: 1px solid #c6c6c6; padding-top: 48px; }
+  .explore-films .film-grid { grid-template-columns: 1fr; }
 }
