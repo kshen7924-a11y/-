@@ -130,8 +130,9 @@ const baseProjects = [
   },
   {
     id: 'footprint-stickers',
+    role: '作为主设计师，确定贴纸风格和活动视觉方向，与团队共同完善画面并负责落地。',
     title: '足迹冰箱贴纸活动',
-    subtitle: '从打卡收集、自由拼贴到社媒分享',
+    subtitle: '可试玩 · 收集城市贴纸，拼出一张足迹卡',
     category: 'campaign',
     label: 'CAMPAIGN / FOOTPRINTS',
     cover: '/assets/footprint-stickers/hero-original.webp',
@@ -139,6 +140,7 @@ const baseProjects = [
   },
   {
     id: 'jagat-recap',
+    role: '担任两届年度报告的主设计师，确定整体视觉方向，与团队共同完善报告画面和分享卡，并负责落地。',
     title: 'JAGAT 年度报告',
     subtitle: '2024–2025 · 年度运营活动与社媒传播',
     category: 'campaign',
@@ -149,6 +151,7 @@ const baseProjects = [
   },
   {
     id: 'miaole',
+    role: '独立完成标志与视觉识别、产品包装、电商页面及宣传物料设计。',
     title: '喵叻沐浴露',
     subtitle: '把猫咪靠近的瞬间画成一个品牌',
     category: 'brand',
@@ -156,7 +159,7 @@ const baseProjects = [
     cover: '/assets/miaole-case/social-01.webp',
     alternate: '/assets/miaole-case/product-original.webp',
     color: '#FEFDF9',
-    description: '喵叻是一款添加猫薄荷成分的人用沐浴露。我把「洗完澡，猫咪也许会凑近闻一闻」画成一段日常小故事，再将同一套视觉语言延展到瓶标、电商和宣传画面。',
+    description: '喵叻是一款添加猫薄荷成分的人用沐浴露。瓶身上的线描小故事，来自洗完澡后猫咪凑近闻一闻的瞬间。',
     tags: ['标志设计', '整体 VI 方向', '包装设计', '电商与宣传视觉']
   },
   {
@@ -208,6 +211,7 @@ const baseProjects = [
   },
   {
     id: 'wild',
+    role: '负责小野的角色设定、形象设计、动作规范及场景延展。',
     title: 'WILD IMPACT',
     subtitle: '小野 · 角色规范与 IP 延展',
     category: 'ip',
@@ -221,6 +225,7 @@ const baseProjects = [
   },
   {
     id: 'treasure-officer',
+    role: '作为主设计师，确定寻宝官的造型风格和应用方向，与团队共同完善角色画面并负责落地。',
     title: '寻宝官',
     subtitle: 'JAGAT 寻宝角色 · 形象规范与应用',
     category: 'ip',

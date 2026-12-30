@@ -16,6 +16,7 @@ let displayedRoute;
 let gallery = [];
 let galleryIndex = 0;
 let previousFocus;
+let viewerBackPending = false;
 let toastTimer;
 let userMotionOff = false;
 
@@ -267,11 +268,39 @@ function initPage() {
     });
   }
   initCaseSlides();
+  const header = document.querySelector('.site-header');
+  const compactHeader = header?.classList.contains('case-header') && main.dataset.projectId && main.dataset.projectGroup !== 'poster';
+  if (compactHeader) {
+    // A label below the image activates the existing button without a second tab stop.
+    main.querySelectorAll('figure > button[data-zoom] + figcaption').forEach((caption, index) => {
+      const button = caption.previousElementSibling;
+      button.id ||= 'case-art-' + index;
+      const mark = document.createElement('label');
+      mark.htmlFor = button.id;
+      mark.className = 'case-zoom-cue';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.title = '查看大图';
+      mark.textContent = '↗';
+      caption.append(mark);
+    });
+  }
   const darks = [...main.querySelectorAll('[data-theme="dark"]')];
+  let lastY = scrollY;
   let pendingFrame = 0;
   const updateTheme = () => {
     pendingFrame = 0;
-    document.querySelector('.site-header')?.classList.toggle('on-dark', darks.some(element => {
+    if (compactHeader) {
+      const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+      header.classList.toggle('is-scrolled', y > 0);
+      if (desktopCase.matches || y < 56) {
+        header.classList.remove('is-retracted');
+        lastY = y;
+      } else if (Math.abs(y - lastY) >= 8) {
+        header.classList.toggle('is-retracted', y > lastY);
+        lastY = y;
+      }
+    }
+    header?.classList.toggle('on-dark', darks.some(element => {
       const bounds = element.getBoundingClientRect();
       return bounds.top <= 45 && bounds.bottom > 45;
     }));
@@ -306,6 +335,10 @@ function showGalleryImage(index) {
   if (!gallery.length) return;
   galleryIndex = (index + gallery.length) % gallery.length;
   const item = gallery[galleryIndex];
+  const entry = history.state?.skViewer;
+  if (entry && entry.index !== galleryIndex) {
+    history.replaceState({ ...history.state, skViewer: { ...entry, index: galleryIndex } }, '');
+  }
   viewerVideo.pause();
   viewerVideo.hidden = !item.video;
   viewerImage.hidden = Boolean(item.video);
@@ -339,7 +372,8 @@ function setFilmMode(enabled) {
   viewer.querySelector('[data-viewer-close]').setAttribute('aria-label', enabled ? '关闭短片' : '关闭大图');
 }
 
-function openGallery(trigger) {
+function openGallery(trigger, restored = null) {
+  if (viewer.open) return;
   previousFocus = trigger;
   const group = trigger.dataset.gallery;
   const unique = new Map();
@@ -354,22 +388,56 @@ function openGallery(trigger) {
   gallery = [...unique.values()];
   const selected = trigger.dataset.video || trigger.dataset.zoom;
   const index = gallery.findIndex(item => (item.video || item.src) === selected);
+  if (!gallery.length) return;
+  // One history entry per overlay. Changing slides never lengthens the back path.
+  if (!restored && main.dataset.projectId && main.dataset.projectGroup !== 'poster') {
+    savePosition();
+    history.pushState({ ...history.state, skViewer: { group, selected, index } }, '');
+  }
   stage.classList.remove('is-native');
   const fit = document.querySelector('[data-viewer-fit]');
   fit.textContent = '原始尺寸';
   fit.setAttribute('aria-pressed', 'false');
-  if (group === 'ai-films') setFilmMode(true);
+  viewer.classList.toggle('is-longform', group === 'hunt-full');
+  viewer.classList.toggle('single-study', gallery.length === 1 && Boolean(trigger.closest('.folio-study')));
+  if (group === 'ai-films' || group === 'hunt-motion') setFilmMode(true);
   viewer.showModal();
   document.body.classList.add('viewer-open');
-  showGalleryImage(Math.max(index, 0));
+  showGalleryImage(restored?.index < gallery.length ? restored.index : Math.max(index, 0));
   document.querySelector('[data-viewer-close]').focus();
 }
 
 function closeViewer() {
-  if (viewer.open) viewer.close();
+  if (!viewer.open || viewerBackPending) return;
+  if (history.state?.skViewer) {
+    viewerBackPending = true;
+    history.back();
+  } else {
+    viewer.close();
+  }
 }
 
+function restoreViewer(entry) {
+  const trigger = [...main.querySelectorAll('[data-zoom]')].find(button =>
+    button.dataset.gallery === entry.group &&
+    (button.dataset.video || button.dataset.zoom) === entry.selected &&
+    !button.closest('[hidden]') && (button.closest('[data-gallery-responsive]')?.getClientRects().length ?? 1)
+  );
+  if (!trigger) return;
+  for (let parent = trigger.closest('details'); parent; parent = parent.parentElement?.closest('details')) {
+    parent.open = true;
+  }
+  openGallery(trigger, entry);
+}
+
+viewer.addEventListener('cancel', event => {
+  if (!history.state?.skViewer) return;
+  event.preventDefault();
+  closeViewer();
+});
+
 viewer.addEventListener('close', () => {
+  if (viewer.open) return;
   viewerVideo.pause();
   if (viewer.classList.contains('is-film')) {
     viewerVideo.removeAttribute('src');
@@ -444,14 +512,14 @@ async function navigate(url, { push = true, restore = null, caseReturn = null } 
   if (!push && rawDestination.href !== destination.href) history.replaceState(history.state, '', destination.href);
   if (routeKey(destination) === displayedRoute) {
     setMenu(false);
-    closeViewer();
+    if (viewer.open) viewer.close();
     if (push && destination.href !== location.href) history.pushState({ skPosition: restore }, '', destination.href);
     positionPage(destination, restore);
     return;
   }
   navigating = true;
   setMenu(false);
-  closeViewer();
+  if (viewer.open) viewer.close();
   const overlay = document.querySelector('.page-transition');
   const path = overlay?.querySelector('path');
   const animate = Boolean(path && window.gsap && !isReduced());
@@ -617,6 +685,17 @@ document.addEventListener('keydown', event => {
 });
 
 window.addEventListener('popstate', event => {
+  viewerBackPending = false;
+  if (routeKey(new URL(location.href)) === displayedRoute && !navigating) {
+    if (viewer.open && !event.state?.skViewer) {
+      viewer.close();
+      return;
+    }
+    if (event.state?.skViewer) {
+      restoreViewer(event.state.skViewer);
+      return;
+    }
+  }
   void navigate(location.href, { push: false, restore: event.state?.skPosition ?? null });
 });
 reduced.addEventListener('change', () => { syncMotionToggle(); motion?.refresh(); });
@@ -637,6 +716,9 @@ if (routeKey(initialUrl) !== routeKey(initialDestination) && initialDestination.
   if (initialUrl.href !== initialDestination.href) history.replaceState(history.state, '', initialDestination.href);
   initPage();
   if (initialDestination.hash || history.state?.skPosition) {
-    requestAnimationFrame(() => positionPage(initialDestination, history.state?.skPosition, false));
+    requestAnimationFrame(() => {
+      if (history.state?.skViewer) restoreViewer(history.state.skViewer);
+      positionPage(initialDestination, history.state?.skPosition, false);
+    });
   }
 }

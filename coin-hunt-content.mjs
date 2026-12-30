@@ -13,6 +13,13 @@ function coin(key, title, group) {
 }
 
 export const coinHuntCase = {
+  story: [
+    {tag: '01  /  The coin', title: '从一只果汁杯开始', text: 'JAGAT 把寻宝币藏进城市，玩家沿地图寻找。为了让人从海报认到手里的币，三款设计都把杯形放在正中，留出币缘和背面，讲不同的故事。'},
+    {tag: '02  /  Local editions', title: '把线索藏进城市', text: '大湾区的第一眼是合作品牌的橙色，马尼拉的第一眼是熟悉的建筑。两地都让金币占住画面的焦点，城市则给玩家一个出发的理由。'},
+    {tag: '03  /  How to play', title: '从屏幕走上街头', text: '实体币需要到现场找到实物，再按当期规则验证。虚拟币则跟着地图移动，部分场次要用寻宝胶囊在范围内捕获。下面是大湾区实体币的参与路径。'},
+    {tag: '04  /  Context', title: '活动背景', text: '两组数字分别来自当地公开报道，仅说明各地的活动规模。'}
+  ],
+  role: '担任主设计师，确定全球寻宝的视觉风格，与团队共同完善各地活动画面并推进落地。',
   hero: {...art('bite-the-fortune', '咬住财富 · 寻宝活动主视觉'), width: 1080, height: 1920},
   logo: art('logo-board', '中英文活动标志'),
   materials: [

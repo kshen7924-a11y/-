@@ -473,3 +473,114 @@
     width: 100%;
   }
 }
+
+/* Direct chapter entries in the work index */
+.work-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2vw, 30px);
+  margin: 0 0 clamp(25px, 3vw, 42px);
+}
+.work-chapters a {
+  display: grid;
+  grid-template-columns: clamp(76px, 8vw, 108px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 1.25vw, 20px);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--group-rule);
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.work-group-title:has(+ .work-chapters) { margin-bottom: 0; }
+.work-chapters a:only-child { grid-column: 1 / -1; }
+.work-chapters img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; }
+.work-chapters small { display: block; color: var(--banner-caption); font-size: 13px; font-weight: 500; }
+.work-chapters a span:last-child { color: var(--blue); font-size: 23px; }
+.work-chapters a:is(:hover,:focus-visible) { color: var(--blue); }
+@media (min-width: 621px) and (max-width: 900px) {
+  .work-highlights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-banner-list > a:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
+}
+@media (max-width: 620px) {
+  .work-chapters { grid-template-columns: minmax(0, 1fr); }
+}
+
+.is-case .case-credit {
+  margin: 1.1rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  padding-top: .8rem;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.65;
+  max-width: 32em;
+}
+.is-case .case-credit dt { font-weight: 750; margin-bottom: .25rem; }
+.is-case .case-credit dd { margin: 0; text-wrap: pretty; }
+.is-case :is(.fp-hero-copy,.to-hero-copy) .case-credit { margin-bottom: 1.25rem; }
+.is-case .to-hero-copy .to-lead { margin-bottom: 0; }
+
+/* Let the full artwork stay visible, with the zoom shortcut in its caption. */
+.is-case #main figure > button[data-zoom]:has(+ figcaption .case-zoom-cue) > span[aria-hidden="true"] { display: none; }
+.is-case #main figcaption:has(> .case-zoom-cue) {
+  position: relative;
+  padding-inline-end: 30px;
+  min-height: 28px;
+}
+.case-zoom-cue {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: .25rem;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  color: inherit;
+  font: 500 19px/1 Arial, sans-serif;
+  cursor: zoom-in;
+}
+.case-zoom-cue:hover { outline: 1px solid currentColor; }
+
+@media (max-width: 767px) {
+  html:has(main[data-project-id]:not([data-project-group="poster"])) {
+    scroll-padding-top: calc(62px + env(safe-area-inset-top));
+  }
+  .is-case #main[data-project-id]:not([data-project-group="poster"]) :is(section,div,header,nav)[id] { scroll-margin-top: 0; }
+  .is-case:has(main[data-project-id]:not([data-project-group="poster"])) .case-header {
+    padding: calc(6px + env(safe-area-inset-top)) 16px 6px;
+    height: calc(56px + env(safe-area-inset-top));
+    align-items: center;
+  }
+  .case-header .wordmark { font-size: 28px; }
+  .case-header .back-link { width: 44px; height: 44px; color: #141414; }
+  .case-header.is-scrolled { background: #fff; pointer-events: auto; }
+  .case-header.is-scrolled.on-dark { background: #141414; }
+  .case-header.is-retracted:not(:has(:focus-visible)) {
+    transform: translateY(-102%);
+    pointer-events: none;
+  }
+  .is-case .viewer-toolbar { padding: 8px 12px; gap: 8px; }
+  .is-case .viewer-toolbar p { min-width: 0; font-size: 12px; }
+  .is-case .viewer-toolbar button { min-height: 44px; padding: 7px 10px; font-size: 12px; }
+  .is-case .viewer-toolbar > div { gap: 6px; }
+  .is-case .viewer-stage { overscroll-behavior: contain; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  body:not(:has(main[data-motion="off"])) .case-header { transition: transform .18s ease; }
+}
+
+.is-case .case-hero-zoom {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.is-case :is(.fp-hero-figure, .to-hero-art) figcaption { line-height: 26px; }
+.is-case .to-poses:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0,1fr)); }
+.is-case .to-poses:has(> :nth-child(5):last-child) > figure { grid-column: span 2; }
+.is-case .to-poses:has(> :nth-child(5):last-child) > figure:nth-child(4) { grid-column: 2 / span 2; }
+@media (max-width: 620px) {
+  .is-case .to-poses:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .is-case .to-poses:has(> :nth-child(5):last-child) > figure:nth-child(n) { grid-column: auto; }
+}

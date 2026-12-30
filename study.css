@@ -1,0 +1,67 @@
+/* Shared type, artwork controls and archive. Individual cases own their grids. */
+.folio-study {
+  --gap: clamp(18px,2.25vw,38px);
+  --space: clamp(68px,7.6vw,128px);
+  --rule: color-mix(in srgb,currentColor 21%,transparent);
+  --muted: color-mix(in srgb,currentColor 78%,transparent);
+  background: #fff;
+  color: #151515;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  font-size: clamp(16px,1.22vw,19px);
+  line-height: 1.8;
+}
+.folio-study :where(figure,p,h1,h2,h3,h4,ol,ul,fieldset) { margin:0; padding:0; }
+.folio-study :where(div,section,aside,figure,header,fieldset) { min-width:0; }
+.folio-study :is(h1,h2,h3) { line-height:1.17; font-weight:700; text-wrap:balance; }
+.folio-study h2 { font-size:clamp(30px,3.6vw,62px); letter-spacing:-.044em; }
+.folio-study h3 { font-size:clamp(20px,1.8vw,30px); }
+.folio-study :where(button) { padding:0; background:none; }
+.folio-study :is(button,a,summary):focus-visible, .fs-options input:focus-visible + span { outline:3px solid currentColor; outline-offset:4px; }
+.folio-study [id] { scroll-margin-top:12px; }
+.fs-wrap { width:min(100% - 2 * var(--gutter),1460px); margin-inline:auto; }
+.fs-block { padding-block:var(--space); }
+.fs-kicker { font:600 clamp(13px,1.04vw,16px)/1.3 var(--display); letter-spacing:.085em; text-transform:uppercase; }
+.fs-head { display:grid; grid-template-columns:1.25fr 1fr; align-items:end; gap:var(--gap); margin-bottom:clamp(26px,3.6vw,58px); }
+.fs-head .fs-kicker { margin-bottom:1.25rem; }
+.fs-head p { max-width:35em; color:var(--muted); text-wrap:pretty; }
+.fs-art > button { position:relative; display:block; width:100%; cursor:zoom-in; }
+.fs-art img { width:100%; height:auto; }
+.fs-art figcaption { font-size:14px; line-height:1.55; margin-top:.6rem; color:var(--muted); }
+.fs-art .case-zoom-cue { top:-.15rem; }
+.fs-grid { display:grid; gap:var(--gap); align-items:start; }
+.fs-c2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.fs-c3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.fs-c4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.fs-fold { border-top:1px solid var(--rule); }
+.fs-fold:last-child { border-bottom:1px solid var(--rule); }
+.fs-fold summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:1.35em 0; cursor:pointer; font-weight:600; font-size:clamp(16px,1.35vw,22px); line-height:1.5; list-style:none; }
+.fs-fold summary::-webkit-details-marker { display:none; }
+.fs-fold summary::after { content:'+'; font:400 26px/1 Arial; }
+.fs-fold[open] summary::after { content:'−'; }
+.fs-fold > div { padding-bottom:clamp(26px,4vw,64px); }
+.fs-fold .fs-grid + .fs-grid { margin-top:var(--gap); }
+.fs-link, .fs-full { display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:.32em; text-decoration-thickness:1px; }
+.fs-full { display:flex; }
+.fs-options { display:flex; gap:4px; border:none; }
+.fs-options label { position:relative; flex:1; }
+.art-viewer.single-study .viewer-bottom { display:none; }
+.fs-options input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.fs-options span { display:flex; align-items:center; justify-content:center; min-height:46px; padding-inline:1.5em; font-weight:600; font-size:15px; line-height:1.3; }
+@media (hover:hover) {
+  .fs-art button:hover + figcaption, .fs-link:hover, .fs-fold summary:hover { text-decoration:underline; text-underline-offset:.32em; }
+}
+@media (max-width:760px) {
+  .folio-study { --space:56px; font-size:16px; line-height:1.74; }
+  .fs-head { grid-template-columns:1fr; gap:14px; }
+  .fs-head .fs-kicker { margin-bottom:12px; }
+  .fs-grid { gap:23px 12px; }
+  .fs-c2,.fs-c3 { grid-template-columns:1fr; }
+  .fs-c4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fs-art figcaption { font-size:13px; }
+  .fs-art .case-zoom-cue { top:-6px; width:36px; height:36px; }
+  .fs-options span { padding-inline:.85em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  main:not([data-motion=off]) .fs-options span { transition:background-color .2s,color .2s; }
+}

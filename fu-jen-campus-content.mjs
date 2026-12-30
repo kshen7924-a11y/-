@@ -9,6 +9,7 @@ const hero = asset('kv', 'JAGAT 情報局原活动主视觉，含等高线、放
 
 export const fuJenCampus = {
   id: 'fu-jen-campus',
+  role: '作为主设计师，确定校园活动的视觉方向，与团队共同完善线上线下物料及限定徽章，并跟进落地。',
   title: '辅仁大学线下活动',
   subtitle: 'JAGAT 情報局 · 校园推广与限定徽章',
   category: 'campaign',

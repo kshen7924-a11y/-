@@ -6,6 +6,12 @@ const mockup = (name, alt) => image(`/assets/quwan-case/${name}.webp`, alt, 1536
 const hero = original('cover', 'INTMO 趣玩云集 · 橙底白字品牌标志', 1440, 1019);
 
 export const quwanIntmo = {
+  story: [
+    {tag: '01   /   Wayfinding', title: '一次寻路，三个判断', text: '我把一段从扶梯口通往支路的动线标在原图上。沿路看过去，楼层信息、客流导向和通道指引依次出现，每块牌只需回答当下的问题。'},
+    {tag: '02   /   Production', title: '把设计交到制作现场', text: '图纸先说清位置和比例，再用样板检查材料、发光与安装细节。下面用幕墙字为例，拆开项目规范中需要核对的三件事。'},
+    {tag: '03   /   Leasing', title: '屏幕变窄，信息换位', text: '招商标题和放射图形负责让人停下来，商户信息留给愿意多看一眼的人。两种画幅保留同一组内容，改变的是阅读顺序。'},
+    {tag: '04　/　Visual identity', title: '把两个圆连起来', text: '双圆相接，形成趣玩云集的图形标志。橙底反白用在需要远距离辨识的画面上，单色版本保留同样的轮廓和间距。'}
+  ],
   id: 'quwan-intmo',
   title: '趣玩云集商场',
   subtitle: '商业地产视觉 · 品牌、招商与导视落地',
@@ -15,7 +21,7 @@ export const quwanIntmo = {
   cover: hero.src,
   hero,
   description: '贵阳金融北城的社区商业项目，覆盖标志识别、商户招商与场内导视。',
-  role: '参与标志设计、招商与海报视觉、广告物料设计，以及整体导视系统设计与落地。',
+  role: '独立完成商场标志、招商视觉与广告物料设计，并负责导视系统设计与落地。',
   outcome: '标志规范、三种画幅的招商大屏、品牌及节日海报、导视规范、标识点位与车库分区方案。',
   note: '标志、海报、招商与导视图纸来自项目原稿。空间效果图为作品集补作。',
   sections: [

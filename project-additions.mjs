@@ -4,6 +4,7 @@ import {quwanIntmo} from './quwan-intmo-content.mjs';
 export const projectAdditions = [
   {
     "id": "lord",
+    "role": "独立完成游艇品牌识别、船体标识、船舱导视及船上用品设计，并提出租赁推广方案。",
     "subtitle": "游艇品牌识别与租赁推广提案",
     "description": "面向海外休闲租客的游艇品牌。从船体与船上物料延展到英文租赁推广。",
     "curatedCase": {
@@ -157,7 +158,7 @@ export const projectAdditions = [
     "id": "jagat",
     "subtitle": "好友地图的品牌识别与 JAGA 角色应用",
     "description": "JAGAT 是好友地图社交应用。案例展示品牌识别、JAGA 角色规范与传播应用。",
-    "role": "标志设计与视觉识别",
+    "role": "独立完成 JAGAT 标志与品牌视觉识别设计。",
     "curatedCase": {
       "hero": "/assets/jagat-01.webp",
       "source": "既有角色规范 · 三视图",
@@ -189,7 +190,7 @@ export const projectAdditions = [
       "角色应用"
     ],
     "note": "角色与品牌图件来自既有规范。See you on the map. 系列为传播延展提案。",
-    "pendingDetails": "个人职责：标志与视觉识别。项目时间与成果待补充。",
+    "pendingDetails": "项目时间与成果待补充。",
     "additionalSections": [
       {
         "title": "既有规范 · 标志、色彩与字体",
@@ -405,9 +406,10 @@ export const projectAdditions = [
   },
   {
     "id": "cheers",
+    "role": "独立完成 Cheers! 标志设计，确定品牌视觉识别方向。",
     "title": "CHEERS!",
     "subtitle": "漂流瓶社交的标志与视觉识别",
-    "description": "CHEERS! 把漂流瓶做成认识新朋友的入口。用户可以投出一句话或一段心情，收到回应后继续聊天。申凯负责 Logo 设计与整体 VI 方向，让手机桌面、商店介绍和社交宣传保持轻松的语气。",
+    "description": "CHEERS! 把漂流瓶做成认识新朋友的入口。用户投出一句话或一段心情，收到回应后就能继续聊天。",
     "curatedCase": {
       "hero": "/assets/cheers-additions/03-01.webp",
       "source": "作品集重组 · 取用原应用商店画面",
@@ -442,7 +444,7 @@ export const projectAdditions = [
       "宣传延展"
     ],
     "note": "标志、字体及应用图标来自既有规范，原产品界面作为品牌应用材料。Drop a hello. 系列为作品集宣传延展，夜间街拍和玻璃漂流瓶静物使用生成影像。",
-    "pendingDetails": "个人职责：Logo 设计与整体 VI 方向。项目时间与成果待补充。",
+    "pendingDetails": "项目时间与成果待补充。",
     "cover": "/assets/cheers-additions/cover.webp",
     "containCover": true,
     "sections": [],
@@ -752,6 +754,7 @@ export const projectAdditions = [
   },
   {
     "id": "lihe",
+    "role": "独立完成品牌视觉设计与落地，涵盖标志、辅助图形和应用物料。",
     "title": "力禾品牌设计",
     "subtitle": "蓝白识别与品牌应用",
     "description": "力禾品牌设计的视觉识别以蓝白配色与竖向几何笔画为核心。案例选取标志、辅助图形和品牌应用设计稿，展示同一识别在平面、空间与日常物料中的呈现。",
@@ -775,7 +778,7 @@ export const projectAdditions = [
       "视觉识别",
       "品牌应用"
     ],
-    "note": "展示现有品牌识别选页与应用效果稿。项目时间、个人职责与落地成果待补充。",
+    "note": "展示现有品牌识别选页与应用效果稿。项目时间与成果待补充。",
     "cover": "/assets/lihe-additions/cover.webp",
     "containCover": true,
     "sections": [],

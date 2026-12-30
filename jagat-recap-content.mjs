@@ -17,7 +17,7 @@ export const recapYears = [
     reportGroups: [
       {
         id: 'connections',
-        title: '开场与关系',
+        title: '好友与纪念日',
         images: select(2024, [
           ['opening', '年度报告开屏'],
           ['first-day', '初遇 · 把日期作为故事起点'],
@@ -87,7 +87,7 @@ export const recapYears = [
       }
     ],
     cardsTitle: '八种角色，共用一座影院',
-    cardsText: '固定幕布、座椅与品牌位置，用灯光色、人物动作和道具区分八种身份。单张分享时保留角色个性，八张并列时仍能看出来自同一场活动。',
+    cardsText: '上方的「独立电影人」和这里的七个角色坐在同一座影院。幕布、座椅和品牌标志位置固定，灯光、动作和道具随角色变化。',
     cards: select(2025, [
       ['card-01', '专注当下的独立电影人'],
       ['card-02', '全球采风的短剧导演'],
