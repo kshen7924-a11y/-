@@ -1,3 +1,4 @@
+import {jagatEdition} from './jagat-case-content.mjs';
 import {fuJenCampus} from './fu-jen-campus-content.mjs';
 import {quwanIntmo} from './quwan-intmo-content.mjs';
 
@@ -157,7 +158,8 @@ export const projectAdditions = [
   {
     "id": "jagat",
     "subtitle": "好友地图的品牌识别与 JAGA 角色应用",
-    "description": "JAGAT 是好友地图社交应用。案例展示品牌识别、JAGA 角色规范与传播应用。",
+    "edition": jagatEdition,
+    "description": "JAGAT 是一款好友地图应用。我用一杯果汁代替常见的定位符号，让人想起和朋友约好见面的那一刻。",
     "role": "独立完成 JAGAT 标志与品牌视觉识别设计。",
     "curatedCase": {
       "hero": "/assets/jagat-01.webp",
@@ -189,7 +191,7 @@ export const projectAdditions = [
       "联名组合",
       "角色应用"
     ],
-    "note": "角色与品牌图件来自既有规范。See you on the map. 系列为传播延展提案。",
+    "note": "标志、字体、JAGA 角色和应用图取自项目资料，城市与平安夜海报选自个人作品。双杯主视觉、滑板海报、三联海报和周边场景为作品集延展提案。",
     "pendingDetails": "项目时间与成果待补充。",
     "additionalSections": [
       {
